@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+ * Innovation University brand tokens — IU FCIT platform V3.1
+ * ----------------------------------------------------------------------------
+ * VERIFIED from the official site iu.edu.eg (theme variables inspected
+ * 10 Dec 2026) and the official logo file (single colour #654B99):
+ *   --unicamp-color-primary    #654B99   IU purple  → dominant brand colour
+ *   --unicamp-color-secondary  #F14D20   IU orange  → calls to action
+ *   --unicamp-color-third      #031F42   IU navy    → deep surfaces (footer)
+ *   --unicamp-color-heading    #111111   headings
+ *   --unicamp-color-text       #696969   body text
+ *   typography: Butler (headings), Gordita (body); Arabic headings Tajawal.
+ *
+ * Derived values (documented, never "new" brand colours):
+ *   --brand-* scale        tints/shades of #654B99 for hover, soft fills, ink
+ *   --cta                  #C8401A — accessible shade of IU orange. White text on
+ *                          the exact #F14D20 is 3.6:1 (fails WCAG AA); #C8401A is 5.0:1.
+ *   fonts                  Gordita/Butler are licensed; the open fallbacks are
+ *                          Outfit (geometric sans) and Playfair Display (high-contrast
+ *                          serif). Drop licensed files in /public/fonts and change
+ *                          --font-sans / --font-display only.
+ * Legacy token names (primary, secondary, gold, sidebar-*) map onto the brand.
+ * ==========================================================================*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Outfit Variable", "Tajawal", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-arabic: "Tajawal", "Outfit Variable", ui-sans-serif, system-ui, Tahoma, sans-serif;
+  --font-display: "Playfair Display Variable", "Tajawal", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-crimson: var(--crimson);
+
+  /* Brand */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-ink: var(--brand-ink);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-iu-orange: var(--iu-orange);
+  --color-iu-navy: var(--iu-navy);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 3px);
+
+  --shadow-xs: 0 1px 2px rgb(29 21 48 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(29 21 48 / 0.07), 0 1px 2px rgb(29 21 48 / 0.04);
+  --shadow-md: 0 6px 16px -4px rgb(29 21 48 / 0.10), 0 2px 4px rgb(29 21 48 / 0.04);
+  --shadow-lg: 0 18px 40px -12px rgb(29 21 48 / 0.18);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Official Innovation University colours (verified) */
+  --iu-purple: #654b99;
+  --iu-orange: #f14d20;
+  --iu-navy: #031f42;
+  --iu-heading: #111111;
+  --iu-text: #696969;
+
+  /* Brand scale derived from IU purple */
+  --brand: #654b99;
+  --brand-hover: #533d80;
+  --brand-ink: #3f2d63;
+  --brand-deep: #241a3a;
+  --brand-soft: #f3f0f9;
+  --brand-muted: #e6e0f2;
+
+  /* Calls to action — accessible shade of IU orange */
+  --cta: #c8401a;
+  --cta-hover: #a93514;
+
+  /* Canvas */
+  --background: #f8f7fb;
+  --surface: #ffffff;
+  --foreground: #111111;
+  --ink: #111111;
+  --ink-soft: #5c5c66;
+  --line: #e4e1ec;
+
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #654b99;
+  --primary-foreground: #ffffff;
+  --secondary: #031f42;
+  --secondary-foreground: #ffffff;
+  --muted: #f1eff6;
+  --muted-foreground: #5c5c66;
+  --accent: #f3f0f9;
+  --accent-foreground: #3f2d63;
+  --destructive: #b42335;
+  --border: #e4e1ec;
+  --input: #d3cee0;
+  --ring: #654b99;
+
+  /* Categorical chart order — validated (lightness, chroma, CVD, contrast).
+   * Led by the official colours; never cycle, fold extras into "Other". */
+  --chart-1: #654b99;
+  --chart-2: #d2491b;
+  --chart-3: #0e8f86;
+  --chart-4: #2f63b3;
+  --chart-5: #8a8799;
+
+  /* "gold" is the legacy name of the accent token → official IU orange */
+  --gold: #f14d20;
+  --gold-foreground: #ffffff;
+  --crimson: #9d2235;
+  --success: #1f7a55;
+  --success-foreground: #ffffff;
+  --warning: #b7791f;
+  --warning-foreground: #ffffff;
+  --danger: #b42335;
+  --danger-foreground: #ffffff;
+
+  --sidebar: #241a3a;
+  --sidebar-foreground: #cfc7e0;
+  --sidebar-primary: #f14d20;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #f14d20;
+}
+
+.dark {
+  --background: #0b1424;
+  --surface: #111d31;
+  --foreground: #e6ebf3;
+  --card: #111d31;
+  --card-foreground: #e6ebf3;
+  --popover: #111d31;
+  --popover-foreground: #e6ebf3;
+  --primary: #7fa4dc;
+  --primary-foreground: #0b1424;
+  --secondary: #5f93d6;
+  --secondary-foreground: #0b1424;
+  --muted: #17243b;
+  --muted-foreground: #9aa6ba;
+  --accent: #1a2a44;
+  --accent-foreground: #e6ebf3;
+  --destructive: #e0607a;
+  --border: #22314c;
+  --input: #2c3d5c;
+  --ring: #7fa4dc;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  /* Arabic reads best when Plex Arabic leads the stack (it also covers Latin
+   * technical terms with matching metrics). Slightly taller line-height
+   * accommodates Arabic ascenders and diacritics. */
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.75;
+    font-feature-settings: normal;
+  }
+  html[lang="ar"] .font-display {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #cbc4dc transparent;
+  }
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background: #cbc4dc;
+    border-radius: 999px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-dark {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 5px;
+  }
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Photographic hero overlay — navy, left-to-right (mirrored in RTL). */
+  .hero-overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(29, 21, 48, 0.92) 0%,
+      rgba(36, 26, 58, 0.78) 45%,
+      rgba(101, 75, 153, 0.28) 100%
+    );
+  }
+  [dir="rtl"] .hero-overlay {
+    background: linear-gradient(
+      260deg,
+      rgba(29, 21, 48, 0.92) 0%,
+      rgba(36, 26, 58, 0.78) 45%,
+      rgba(101, 75, 153, 0.28) 100%
+    );
+  }
+  .container-site {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  /* Thin brand rule used above section eyebrows. */
+  .rule-brand {
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+  }
+}
+
+/* Long-form content written in the CMS (news bodies, page bodies). */
+.prose-site {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose-site p + p {
+  margin-top: 1.1em;
+}
+.prose-site h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+  margin-bottom: 0.6em;
+  color: var(--brand);
+}
+.prose-site ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-block: 1em;
+}
+.prose-site li + li {
+  margin-top: 0.4em;
+}
+
+/* Thin top bar shown while the server authorises and renders the next page. */
+.brand-progress { overflow: hidden; background: var(--brand-muted); }
+.brand-progress::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 35%;
+  background: var(--brand); animation: brand-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes brand-progress {
+  0% { inset-inline-start: -35%; }
+  100% { inset-inline-start: 100%; }
+}
+
+/* Branded print layout for reports and documents printed from the portal. */
+.print-only { display: none; }
+@media print {
+  @page { margin: 16mm 14mm; }
+  body { background: #fff !important; }
+  .no-print, aside, [data-portal-topbar], [data-portal-footer], [data-demo-banner] { display: none !important; }
+  .print-only { display: block !important; }
+  main { padding: 0 !important; }
+  .print-header {
+    display: flex !important; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid var(--iu-purple); padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .print-header p { color: var(--iu-heading); font-size: 11px; }
+  * { box-shadow: none !important; }
+}

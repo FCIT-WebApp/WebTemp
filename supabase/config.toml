@@ -1,0 +1,51 @@
+# Supabase CLI configuration (local development: `supabase start`).
+# Only the settings that differ from the CLI defaults are listed.
+project_id = "iu-fcit-platform"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seeds/*.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+# Accounts are created by administrators; public self sign-up is disabled.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+double_confirm_changes = true
+enable_confirmations = true
+
+[storage]
+file_size_limit = "50MiB"
+
+# Branded, bilingual (EN/AR) auth e-mails in the official IU identity.
+# For hosted projects paste the same HTML in Dashboard → Authentication →
+# Email Templates (see docs/DEPLOYMENT.md).
+[auth.email.template.invite]
+subject = "Invitation to the FCIT platform · دعوة إلى منصة الكلية"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "Reset your password · إعادة تعيين كلمة المرور"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.confirmation]
+subject = "Confirm your e-mail · تأكيد البريد الإلكتروني"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.email_change]
+subject = "Confirm your new e-mail · تأكيد البريد الجديد"
+content_path = "./supabase/templates/email_change.html"
+
+[auth.email.template.magic_link]
+subject = "Your sign-in link · رابط تسجيل الدخول"
+content_path = "./supabase/templates/magic_link.html"

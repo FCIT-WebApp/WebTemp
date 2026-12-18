@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": true,
+    "noUnusedLocals": false,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/app/**/*.ts",
+    "src/app/**/*.tsx",
+    "src/server/**/*.ts",
+    "src/lib/config.ts",
+    "src/lib/i18n-core.ts",
+    "src/lib/workflow.ts",
+    "src/lib/dashboard-metrics.ts",
+    "src/lib/permissions/**/*.ts",
+    "src/content/**/*.ts",
+    "src/components/site/**/*.tsx",
+    "src/components/auth/**/*.tsx",
+    "src/proxy.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

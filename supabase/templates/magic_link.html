@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your sign-in link · Innovation University</title>
+</head>
+<!-- Innovation University brand: primary #654b99 (purple), secondary #f14d20 (orange),
+     navy #031f42. Official logo served from the platform's own /brand folder,
+     shown at its native 448×142 aspect ratio. Bilingual EN / AR (RTL). -->
+<body style="margin:0;padding:0;background:#f3f0f9;font-family:Arial,Helvetica,sans-serif;color:#111111;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f0f9;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e6e0f2;">
+        <tr>
+          <td style="background:#654b99;padding:22px 28px;">
+            <img src="{{ .SiteURL }}/brand/iu-logo-white.png" width="158" height="50" alt="Innovation University" style="display:block;width:158px;height:50px;border:0;">
+          </td>
+        </tr>
+        <tr><td style="height:4px;background:#f14d20;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr>
+          <td style="padding:28px 28px 8px;">
+            <p style="margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#654b99;font-weight:bold;">Faculty of Computers &amp; Information Technology</p>
+            <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;color:#3f2d63;">Your sign-in link</h1>
+            <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3b3b3b;">Use the link below to sign in to the faculty platform. It can be used once.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:6px;background:#654b99;">
+              <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 22px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">Sign in</a>
+            </td></tr></table>
+            <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#696969;">If you did not request this link, ignore this e-mail.</p>
+          </td>
+        </tr>
+        <tr><td style="padding:8px 28px;"><hr style="border:0;border-top:1px solid #e6e0f2;margin:16px 0;"></td></tr>
+        <tr>
+          <td dir="rtl" lang="ar" style="padding:0 28px 28px;text-align:right;font-family:Tahoma,Arial,sans-serif;">
+            <p style="margin:0 0 4px;font-size:12px;color:#654b99;font-weight:bold;">كلية الحاسبات وتكنولوجيا المعلومات</p>
+            <h2 style="margin:0 0 12px;font-size:20px;line-height:1.4;color:#3f2d63;">رابط تسجيل الدخول</h2>
+            <p style="margin:0 0 16px;font-size:15px;line-height:1.8;color:#3b3b3b;">استخدم الرابط التالي لتسجيل الدخول إلى منصة الكلية. يُستخدم مرة واحدة فقط.</p>
+            <a href="{{ .ConfirmationURL }}" style="font-size:15px;font-weight:bold;color:#654b99;">تسجيل الدخول</a>
+            <p style="margin:16px 0 0;font-size:13px;line-height:1.8;color:#696969;">إذا لم تطلب هذا الرابط فتجاهل هذه الرسالة.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#031f42;padding:16px 28px;font-size:12px;line-height:1.6;color:#cfd6e4;">
+            Innovation University · جامعة الإبتكار — <a href="https://iu.edu.eg" style="color:#ffffff;">iu.edu.eg</a><br>
+            This is an automated message from the faculty platform. Please do not reply.
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
