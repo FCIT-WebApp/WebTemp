@@ -626,8 +626,7 @@
           }
         ],
         "status": "published",
-        "illustrative": true,
-        "unitId": "unit-quality"
+        "illustrative": true
       }
     ],
     "events": [
@@ -12302,85 +12301,203 @@
         "kind": "unit",
         "group": "quality",
         "name": {
-          "en": "Quality Assurance Unit",
-          "ar": "وحدة ضمان الجودة"
+          "en": "Quality Assurance and Accreditation Unit",
+          "ar": "وحدة ضمان الجودة والاعتماد"
         },
         "summary": {
-          "en": "Supports departments in documenting, reviewing and improving their programmes and courses.",
-          "ar": "تساند الأقسام في توثيق برامجها ومقرراتها ومراجعتها وتحسينها."
+          "en": "Spreads the culture of quality in the faculty, builds its quality system and follows up performance and academic outcomes.",
+          "ar": "الجهة المسؤولة بالكلية عن نشر ثقافة الجودة وبناء منظومتها ومتابعة الأداء وجودة المخرجات الأكاديمية."
         },
         "overview": {
-          "en": "The unit is the faculty's reference point for quality work. It helps each department describe its programmes and courses clearly, collect evidence as the year goes on, and turn review findings into practical improvements.\n\nIt works with the faculty's committees rather than in place of them: departments own their evidence, and the unit provides the templates, training and follow-up.",
-          "ar": "الوحدة هي المرجع في أعمال الجودة بالكلية، فهي تساعد كل قسم على توصيف برامجه ومقرراته بوضوح، وجمع الأدلة على مدار العام، وتحويل نتائج المراجعة إلى تحسينات عملية.\n\nوتعمل الوحدة مع لجان الكلية ولا تحل محلها: فالأدلة مسؤولية الأقسام، بينما توفر الوحدة النماذج والتدريب والمتابعة."
+          "en": "The Quality Assurance and Accreditation Unit is one of the faculty's important organisational units. It carries out continuous self-evaluation and plays an important role in spreading the culture of quality among the members of the faculty and developing their skills in managing quality systems.\n\nThe faculty drew up internal regulations for the unit, approved by Faculty Council no. (2) on 18 October 2025.\n\nFollowing developments in the standards of the National Authority for Quality Assurance and Accreditation of Education (NAQAAE) and their requirements, the regulations were updated and approved by Faculty Council no. (12) on 30 August 2026. This is part of Innovation University's commitment to academic excellence and to meeting the requirements of total quality, in line with the legislation governing higher education in the Arab Republic of Egypt.\n\nThe unit works within the Private and National Universities Law no. (12) of 2009, its executive regulations and their amendments; the Universities Organisation Law no. (49) of 1972, its executive regulations and the laws and decisions amending and supplementing them; the decision establishing Innovation University; the regulations and decisions governing work at the university; the standards and guides of the National Authority for Quality Assurance and Accreditation of Education; and the approved policies, guides and procedures issued by the university and its Quality Assurance Centre.\n\nThe unit is responsible in the Faculty of Computers and Information Technology for spreading the culture of quality, building the quality system, following up performance and the quality of academic outcomes, and keeping all documents and evidence of quality management practice, so that the mission and objectives of the faculty and the university are achieved.",
+          "ar": "تُعد وحدة ضمان الجودة والاعتماد من الوحدات التنظيمية الهامة في الكلية، حيث تتولى مهام التقويم الذاتي المستمر، كما أنها تلعب دوراً هاماً ومهماً في نشر ثقافة الجودة بين أفراد الكلية وتنمية مهاراتهم فيما يتعلق بإدارة نظم الجودة.\n\nوضعت الكلية لائحة داخلية لوحدة ضمان الجودة والاعتماد وقد تم اعتمادها بمجلس الكلية رقم (2) بتاريخ 18/10/2025م.\n\nواستناداً إلى التطورات ومتطلبات معايير الهيئة القومية لضمان جودة التعليم والاعتماد (NAQAAE) تم تحديث اللائحة واعتمادها بمجلس الكلية رقم (12) بتاريخ 30/8/2026م، وذلك في إطار التزام جامعة الابتكار بالتميز الأكاديمي والوفاء بمتطلبات الجودة الشاملة، وانسجاماً مع التشريعات المنظمة للتعليم العالي في جمهورية مصر العربية.\n\nتعمل وحدة ضمان الجودة والاعتماد في إطار قانون الجامعات الخاصة والأهلية رقم (12) لسنة 2009 ولائحته التنفيذية وتعديلاتهما، وقانون تنظيم الجامعات رقم (49) لسنة 1972م ولائحته التنفيذية والقوانين والقرارات المعدلة والمكملة لهما، وقرار إنشاء جامعة الابتكار، واللوائح والقرارات المنظمة للعمل بالجامعة، ومعايير وأدلة الهيئة القومية لضمان جودة التعليم والاعتماد، وما يصدر عن الجامعة ومركز ضمان الجودة من سياسات وأدلة وإجراءات معتمدة.\n\nوحدة ضمان الجودة والاعتماد بكلية الحاسبات وتكنولوجيا المعلومات هي الجهة المسؤولة عن نشر ثقافة الجودة، بناء منظومة الجودة، متابعة الأداء، جودة المخرجات الأكاديمية والاحتفاظ بجميع الوثائق والأدلة الخاصة بالممارسات التطبيقية لإدارة الجودة بما يضمن تحقيق رسالة وأهداف الكلية والجامعة."
         },
         "vision": {
-          "en": "Quality as a daily habit in teaching, research and services.",
-          "ar": "أن تكون الجودة ممارسة يومية في التدريس والبحث والخدمات."
+          "en": "Leadership and excellence in applying quality assurance and continuous improvement systems at the Faculty of Computers and Information Technology, in support of institutional and programme accreditation and of competitiveness locally, regionally and internationally.",
+          "ar": "الريادة والتميز في تطبيق نظم ضمان الجودة والتحسين المستمر بكلية الحاسبات وتكنولوجيا المعلومات، بما يدعم تحقيق الاعتماد المؤسسي والبرامجي ويعزز التنافسية محلياً وإقليمياً ودولياً."
         },
         "mission": {
-          "en": "Give every department simple tools and timely support to assess its work and improve it.",
-          "ar": "تزويد كل قسم بأدوات سهلة ودعم في الوقت المناسب لتقييم عمله وتحسينه."
+          "en": "The unit builds and runs an integrated system of quality assurance and continuous improvement in the academic, research, administrative and community fields, through evidence-based evaluation, analysis of performance indicators, spreading the culture of quality and supporting academic programmes in meeting accreditation requirements, so as to fulfil the mission of the faculty and the university and meet the needs of beneficiaries and the labour market.",
+          "ar": "تعمل وحدة ضمان الجودة والاعتماد على بناء وتفعيل منظومة متكاملة لضمان الجودة والتحسين المستمر في المجالات الأكاديمية والبحثية والإدارية والمجتمعية، من خلال التقييم المبني على الأدلة، وتحليل مؤشرات الأداء، ونشر ثقافة الجودة، ودعم البرامج الأكاديمية في استيفاء متطلبات الاعتماد، بما يحقق رسالة الكلية والجامعة ويلبي احتياجات المستفيدين وسوق العمل."
         },
         "goals": [
           {
-            "en": "Keep programme and course specifications complete and up to date",
-            "ar": "استكمال توصيف البرامج والمقررات وتحديثه بانتظام"
+            "en": "Raise awareness of the concepts and standards of quality assurance and of institutional and programme accreditation among all members of the faculty (faculty members, teaching assistants, administrative staff and students), and encourage their active participation in continuous improvement.",
+            "ar": "نشر الوعي بمفاهيم ومعايير ضمان الجودة والاعتماد المؤسسي والبرامجي بين كافة منسوبي الكلية (أعضاء هيئة التدريس، الهيئة المعاونة، الإداريين، الطلاب)، وتشجيع مشاركتهم الفاعلة في عمليات التحسين المستمر."
           },
           {
-            "en": "Build a culture of self-assessment in all departments",
-            "ar": "ترسيخ ثقافة التقييم الذاتي في جميع الأقسام"
+            "en": "Prepare, manage and follow up the institutional and programme self-studies periodically.",
+            "ar": "إعداد وإدارة ومتابعة الدراسة الذاتية المؤسسية والبرامجية بصورة دورية."
           },
           {
-            "en": "Follow improvement plans until they are completed",
-            "ar": "متابعة خطط التحسين حتى اكتمالها"
+            "en": "Establish and apply an integrated and effective quality management system that agrees with national and international standards, and develop mechanisms for the comprehensive periodic follow-up and evaluation of academic, administrative and research performance.",
+            "ar": "إنشاء وتطبيق منظومة متكاملة وفعّالة لإدارة الجودة تتوافق مع المعايير الوطنية والدولية، مع تطوير آليات للمتابعة والتقييم الدوري الشامل للأداء الأكاديمي والإداري والبحثي."
+          },
+          {
+            "en": "Build, follow up and analyse the key performance indicators (KPIs) of the faculty and its programmes and compare them with the targets.",
+            "ar": "بناء ومتابعة وتحليل مؤشرات الأداء (KPIs) الرئيسية للكلية وبرامجها ومقارنتها بالمستهدفات."
+          },
+          {
+            "en": "Prepare all academic programmes, and the faculty in general, to obtain accreditation from specialised national and international bodies, and ensure that the faculty continues to meet the requirements of institutional accreditation.",
+            "ar": "تأهيل كافة البرامج الأكاديمية والكلية بشكل عام للحصول على الاعتماد من الهيئات الوطنية والدولية المتخصصة، وضمان استمرارية استيفاء الكلية لمتطلبات الاعتماد المؤسسي."
+          },
+          {
+            "en": "Assure and develop the quality of curricula in line with the latest scientific developments and the requirements of the labour market, and improve the quality of teaching, student services, research and its outputs, to strengthen graduates' competitiveness and increase the contribution to knowledge and innovation.",
+            "ar": "ضمان جودة المناهج الدراسية وتطويرها بما يتلاءم مع أحدث التطورات العلمية ومتطلبات سوق العمل، وتحسين جودة العملية التعليمية والخدمات الطلابية، وتطوير جودة البحث العلمي ومخرجاته، لتعزيز القدرات التنافسية للخريجين وزيادة المساهمة في المعرفة والابتكار."
+          },
+          {
+            "en": "Identify, analyse and follow up the risks that affect the quality of academic, administrative, research and community performance, and propose preventive and corrective actions.",
+            "ar": "تحديد وتحليل ومتابعة المخاطر المؤثرة على جودة الأداء الأكاديمي والإداري والبحثي والمجتمعي، واقتراح الإجراءات الوقائية والتصحيحية."
+          },
+          {
+            "en": "Ensure that teaching and research programmes match the needs of the local community and the labour market, and strengthen the faculty's role in offering consultancy, training and innovative technical solutions to community and industrial institutions, so as to reinforce its part in comprehensive development.",
+            "ar": "ضمان توافق البرامج التعليمية والبحثية مع احتياجات المجتمع المحلي وسوق العمل، وتفعيل دور الكلية في تقديم الاستشارات والتدريب والحلول التقنية المبتكرة للمؤسسات المجتمعية والصناعية، بما يعزز دور الكلية في التنمية الشاملة."
+          },
+          {
+            "en": "Follow up improvement plans and close observations within the operational quality cycle (data collection, data analysis, gap identification, improvement plan, implementation, impact measurement, re-evaluation).",
+            "ar": "متابعة تنفيذ خطط التحسين وإغلاق الملاحظات ضمن الآليات التنفيذية للجودة من (جمع البيانات، تحليل البيانات، تحديد فجوة، خطة تحسين، تنفيذ، قياس أثر، إعادة تقييم)."
           }
         ],
-        "services": [
+        "services": [],
+        "audience": [],
+        "committees": [
           {
-            "en": "Templates and guidance for programme and course files",
-            "ar": "نماذج وإرشادات لملفات البرامج والمقررات"
+            "key": "strategic-planning",
+            "kind": "committee",
+            "title_en": "Strategic Planning Committee",
+            "title_ar": "لجنة التخطيط الاستراتيجي",
+            "body_en": "Review the institution's vision, mission and strategic objectives periodically.\nEnsure that the faculty's vision and mission are consistent with those of the university.\nIdentify stakeholders and involve them in planning.\nDesign and apply the data-collection tools needed for the environmental analysis.\nCarry out the SWOT analysis periodically.\nIdentify gaps and development priorities.\nPropose the priority strategic objectives.\nSet key performance indicators (KPIs) for each objective, with time-bound targets.\nPrepare the strategic plan matrix.\nPrepare the annual operational plans.\nDefine which departments, units and sections are responsible for carrying out activities.\nDetermine the human, material and financial resources required.\nSet the implementation timetable.\nMonitor completion rates periodically.\nAnalyse deviations between targets and results.\nPropose corrective actions.\nPrepare half-yearly and annual follow-up reports.\nUse follow-up results in decision-making and in developing the plan.\nReview and update the strategic plan in light of performance results and changes in the internal and external environment.\nKeep and document all evidence related to strategic planning.",
+            "body_ar": "مراجعة الرؤية والرسالة والأهداف الاستراتيجية للمؤسسة بصورة دورية.\nالتأكد من اتساق رؤية ورسالة الكلية مع رؤية ورسالة الجامعة.\nتحديد الأطراف المعنية وإشراكها في عمليات التخطيط.\nتصميم وتنفيذ أدوات جمع البيانات اللازمة للتحليل البيئي.\nإجراء التحليل الرباعي SWOT Analysis بصورة دورية.\nتحديد الفجوات والأولويات التطويرية.\nاقتراح الأهداف الاستراتيجية ذات الأولوية.\nتحديد مؤشرات الأداء الرئيسية KPIs لكل هدف والمستهدفات الزمنية لمؤشرات الأداء.\nإعداد مصفوفة الخطة الاستراتيجية.\nإعداد الخطط التنفيذية السنوية.\nتحديد مسؤوليات الإدارات والوحدات والأقسام عن تنفيذ الأنشطة.\nتحديد الموارد البشرية والمادية والمالية المطلوبة.\nتحديد الجدول الزمني للتنفيذ.\nمتابعة نسب الإنجاز بصورة دورية.\nتحليل الانحرافات بين المستهدف والمتحقق.\nاقتراح الإجراءات التصحيحية.\nإعداد تقارير متابعة نصف سنوية/سنوية.\nاستخدام نتائج المتابعة في اتخاذ القرارات وتطوير الخطة.\nمراجعة الخطة الاستراتيجية وتحديثها بناءً على نتائج الأداء والتغيرات في البيئة الداخلية والخارجية.\nحفظ وتوثيق جميع الأدلة والشواهد المتعلقة بالتخطيط الاستراتيجي."
           },
           {
-            "en": "Internal review of documents before submission",
-            "ar": "مراجعة داخلية للوثائق قبل تقديمها"
+            "key": "self-study",
+            "kind": "committee",
+            "title_en": "Self-Study Committee",
+            "title_ar": "لجنة الدراسة الذاتية",
+            "body_en": "Set a timetable and methodology for preparing the self-study, and define responsibilities and stages of work.\nRaise awareness among faculty members, staff and students of the importance of self-evaluation and of their role in providing data and evidence.\nAssign the accreditation standards and their indicators to specialised teams, with a person responsible for each standard.\nCollect the necessary quantitative and qualitative data from departments, sections, units and programmes.\nCompile the evidence and documents that prove actual practice, rather than only describing it in the report.\nAnalyse the data and compare it with the targets, standards and relevant performance indicators.\nJudge objectively how far each standard, indicator and requirement is met.\nIdentify good practices and strengths supported by evidence.\nIdentify shortcomings, gaps and problems that need development.\nDraft the final self-study report according to the Authority's template and requirements.\nTurn the results of the self-study into improvement priorities and actions that can be carried out and measured.\nReview the report for consistency and accuracy, and for contradictions between data, evidence and results.\nPresent the self-study to the unit's board and then to the Faculty Council for approval, following institutional procedures.\nOrganise evidence and documents, and prepare teams to answer the external review team's questions.\nFollow up the corrective and improvement actions resulting from the self-study.",
+            "body_ar": "وضع خطة زمنية ومنهجية لإعداد الدراسة الذاتية، وتحديد المسؤوليات ومراحل العمل.\nتوعية أعضاء هيئة التدريس والعاملين والطلاب بأهمية التقويم الذاتي ودورهم في توفير البيانات والأدلة.\nتوزيع معايير الاعتماد ومؤشراتها على فرق عمل متخصصة، مع تحديد مسؤول كل معيار.\nجمع البيانات الكمية والنوعية اللازمة من الإدارات والأقسام والوحدات والبرامج المختلفة.\nحصر الأدلة والوثائق التي تثبت الممارسات الفعلية، وليس مجرد وصفها في التقرير.\nتحليل البيانات ومقارنتها بالمستهدفات والمعايير ومؤشرات الأداء ذات الصلة.\nالحكم بصورة موضوعية على مدى استيفاء كل معيار ومؤشر ومتطلب.\nتحديد الممارسات الجيدة ونقاط القوة المدعومة بالأدلة.\nتحديد جوانب القصور والفجوات والمشكلات التي تحتاج إلى تطوير.\nصياغة التقرير النهائي للدراسة الذاتية وفق نموذج ومتطلبات الهيئة.\nتحويل نتائج الدراسة الذاتية إلى أولويات وإجراءات تحسين قابلة للتنفيذ والقياس.\nمراجعة التقرير للتأكد من الاتساق والدقة وعدم وجود تناقضات بين البيانات والأدلة والنتائج.\nعرض الدراسة الذاتية على مجلس إدارة وحدة الجودة ومن ثم على مجلس الكلية لاعتمادها وفق الإجراءات المؤسسية.\nتنظيم الأدلة والوثائق وتجهيز فرق العمل للرد على استفسارات فريق المراجعة الخارجية.\nمتابعة تنفيذ الإجراءات التصحيحية والتحسينية الناتجة عن الدراسة الذاتية."
           },
           {
-            "en": "Workshops on preparing evidence",
-            "ar": "ورش عمل عن إعداد الأدلة"
+            "key": "programmes-review",
+            "kind": "committee",
+            "title_en": "Academic Programmes Follow-up and Internal Review Committee",
+            "title_ar": "لجنة متابعة البرامج الأكاديمية والمراجعة الداخلية",
+            "body_en": "Follow the delivery of the academic programme according to the approved regulations, the programme specification and the study plan.\nEnsure that the intended learning outcomes are clear, measurable and achieved by students.\nReview the consistency of course specifications with learning outcomes, programme content, teaching strategies and assessment.\nReview the matrices linking courses to learning outcomes, and ensure that all outcomes are adequately covered.\nReview student assessment systems and methods and how well they measure learning outcomes.\nFollow the programme's performance indicators and analyse results against targets.\nCarry out periodic internal reviews of the programme, courses and teaching activities, prepare the internal review reports and submit them to the unit's board and then the Faculty Council.\nFollow up the corrective and improvement actions resulting from reviews and reports in developing the programme.",
+            "body_ar": "متابعة تنفيذ البرنامج الأكاديمي وفق اللائحة المعتمدة وتوصيف البرنامج والخطة الدراسية.\nالتأكد من أن مخرجات التعلم المستهدفة واضحة وقابلة للقياس ومتحققة لدى الطلاب.\nمراجعة اتساق توصيفات المقررات مع مخرجات التعلم، ومحتوى البرنامج، واستراتيجيات التعليم، والتقييم.\nمراجعة مصفوفات ربط المقررات بمخرجات التعلم، والتأكد من وجود تغطية مناسبة لجميع مخرجات التعلم.\nمراجعة نظم وأساليب تقييم الطلاب ومدى قدرتها على قياس مخرجات التعلم.\nمتابعة مؤشرات الأداء الخاصة بالبرنامج وتحليل النتائج مقارنة بالمستهدفات.\nإجراء مراجعات داخلية دورية للبرنامج والمقررات والأنشطة التعليمية وإعداد تقارير المراجعة الداخلية ورفعها إلى مجلس إدارة وحدة ضمان الجودة والاعتماد ومن ثم مجلس الكلية.\nمتابعة تنفيذ الإجراءات التصحيحية والتحسينية الناتجة عن المراجعات والتقارير في تطوير البرنامج."
           },
           {
-            "en": "Follow-up of improvement plans",
-            "ar": "متابعة خطط التحسين"
+            "key": "measurement",
+            "kind": "committee",
+            "title_en": "Measurement and Performance Evaluation Committee",
+            "title_ar": "لجنة القياس وتقويم الأداء",
+            "body_en": "Prepare and review the measurement and evaluation policy and procedures in line with the reference standards.\nDefine academic, administrative and institutional performance indicators.\nDesign and follow up the mechanisms that measure the achievement of learning outcomes.\nAnalyse student results and rates of success, underperformance and graduation.\nMeasure how far programmes and courses achieve their objectives and learning outcomes.\nDesign, run and analyse surveys of students, faculty members, graduates and employers.\nAnalyse course and programme reports.\nCarry out suitable statistical analyses and draw out trends and gaps.\nCompare performance across years, and with reference institutions or programmes when data is available.\nMeasure the performance of units, departments, services and activities.\nProvide objective results to the board and then the Faculty Council to support decisions.\nMeasure the effect of corrective and improvement actions.\nIssue periodic measurement and performance evaluation reports and submit them to the competent bodies.",
+            "body_ar": "إعداد ومراجعة سياسة وإجراءات القياس والتقويم بما يتوافق مع المعايير المرجعية.\nتحديد مؤشرات الأداء الأكاديمية والإدارية والمؤسسية.\nتصميم ومتابعة آليات قياس تحقق مخرجات التعلم.\nتحليل نتائج الطلاب، ومعدلات النجاح، والتعثر، والتخرج.\nقياس مدى تحقيق البرامج والمقررات لأهدافها ومخرجات تعلمها.\nتصميم وتنفيذ وتحليل استبيانات الطلاب وأعضاء هيئة التدريس والخريجين وأصحاب العمل.\nإجراء تحليل تقارير المقررات والبرامج.\nإجراء التحليلات الإحصائية المناسبة واستخلاص الاتجاهات والفجوات.\nمقارنة الأداء عبر السنوات ومع مؤسسات أو برامج مرجعية عند توافر البيانات.\nقياس أداء الوحدات والإدارات والخدمات والأنشطة المختلفة.\nتقديم نتائج موضوعية لمجلس الإدارة ومن ثم مجلس الكلية لدعم القرارات.\nقياس أثر الإجراءات التصحيحية والتحسينية.\nإصدار تقارير دورية للقياس وتقويم الأداء ورفعها للجهات المختصة."
+          },
+          {
+            "key": "support-training",
+            "kind": "committee",
+            "title_en": "Technical Support and Training Committee",
+            "title_ar": "لجنة الدعم الفني والتدريب",
+            "body_en": "Identify the training needs of faculty members, teaching assistants and administrative staff from the analysis of performance and gaps.\nPrepare an annual training plan linked to the strategic plan and to the needs of quality and the academic programmes.\nGive units, departments and programmes technical support in applying quality assurance and accreditation requirements.\nSpread the concepts of quality and accreditation and the NAQAAE standards among the faculty's staff.\nHelp programme and department coordinators prepare programme and course specifications, their reports and outcome matrices.\nTrain faculty members to prepare measurement tools, measure learning outcomes and analyse results.\nTrain faculty members in modern teaching strategies, e-learning, active learning and interactive learning.\nSupport the continuous development of staff's academic and professional skills.\nMeasure participants' satisfaction with training programmes and how far the programmes achieve their objectives.\nVerify that training carries over into actual practice and improves performance.\nBuild an integrated database of training, technical support and their results.\nDevelop the training programmes according to evaluation results and the institution's needs.",
+            "body_ar": "تحديد الاحتياجات التدريبية لأعضاء هيئة التدريس والهيئة المعاونة والجهاز الإداري بناءً على تحليل الأداء والفجوات.\nإعداد خطة تدريب سنوية مرتبطة بالخطة الاستراتيجية واحتياجات الجودة والبرامج الأكاديمية.\nتقديم الدعم الفني للوحدات والأقسام والبرامج في تطبيق متطلبات ضمان الجودة والاعتماد.\nنشر مفاهيم الجودة والاعتماد ومعايير NAQAAE بين العاملين بالكلية.\nمساعدة منسقي البرامج والأقسام في إعداد توصيفات البرامج والمقررات وتقاريرها ومصفوفات المخرجات.\nتدريب أعضاء هيئة التدريس على إعداد أدوات القياس، وقياس مخرجات التعلم وتحليل النتائج.\nتدريب أعضاء هيئة التدريس على استراتيجيات التدريس الحديثة والتعليم الإلكتروني والتعلم النشط والتعلم التفاعلي.\nدعم التطوير المستمر للمهارات الأكاديمية والمهنية للعاملين.\nقياس رضا المشاركين عن البرامج التدريبية ومدى تحقيقها لأهدافها.\nالتحقق من انتقال أثر التدريب إلى الممارسة الفعلية وتحسن الأداء.\nإنشاء قاعدة بيانات متكاملة للتدريب والدعم الفني ونتائجه.\nتطوير البرامج التدريبية بناءً على نتائج التقييم واحتياجات المؤسسة."
           }
         ],
-        "audience": [
+        "structure": [
           {
-            "en": "Faculty members",
-            "ar": "أعضاء هيئة التدريس"
+            "en": "Board of the unit",
+            "ar": "مجلس إدارة الوحدة"
           },
           {
-            "en": "Teaching assistants",
-            "ar": "الهيئة المعاونة"
+            "en": "- Director of the unit",
+            "ar": "- مدير الوحدة"
           },
           {
-            "en": "Administrative staff",
-            "ar": "العاملون بالكلية"
+            "en": "-- Deputy director of the unit",
+            "ar": "-- نائب مدير الوحدة"
+          },
+          {
+            "en": "--- Strategic Planning Committee",
+            "ar": "--- لجنة التخطيط الاستراتيجي"
+          },
+          {
+            "en": "--- Self-Study Committee",
+            "ar": "--- لجنة الدراسة الذاتية"
+          },
+          {
+            "en": "--- Academic Programmes Follow-up and Internal Review Committee",
+            "ar": "--- لجنة متابعة البرامج الأكاديمية والمراجعة الداخلية"
+          },
+          {
+            "en": "--- Measurement and Performance Evaluation Committee",
+            "ar": "--- لجنة القياس وتقويم الأداء"
+          },
+          {
+            "en": "--- Technical Support and Training Committee",
+            "ar": "--- لجنة الدعم الفني والتدريب"
+          },
+          {
+            "en": "-- Quality coordinators of the academic programmes",
+            "ar": "-- منسقو الجودة بالبرامج الأكاديمية"
           }
         ],
-        "headId": "stf-09",
-        "memberIds": [
-          "stf-06",
-          "stf-10"
+        "board": [
+          {
+            "en": "Dean of the Faculty — chair of the board",
+            "ar": "عميد الكلية — رئيس مجلس الإدارة"
+          },
+          {
+            "en": "Vice Dean for Education and Student Affairs — deputy chair",
+            "ar": "وكيل الكلية لشئون التعليم والطلاب — نائب رئيس مجلس الإدارة"
+          },
+          {
+            "en": "Director of the unit",
+            "ar": "مدير الوحدة"
+          },
+          {
+            "en": "Deputy director of the unit",
+            "ar": "نائب مدير الوحدة"
+          },
+          {
+            "en": "A faculty member from each department or programme",
+            "ar": "عضو هيئة تدريس من كل قسم/برنامج"
+          },
+          {
+            "en": "A representative of the administrative staff",
+            "ar": "ممثل عن الجهاز الإداري"
+          },
+          {
+            "en": "A representative of the students",
+            "ar": "ممثل عن الطلاب"
+          },
+          {
+            "en": "A representative of graduates or the labour market",
+            "ar": "ممثل خريجين أو سوق العمل"
+          },
+          {
+            "en": "Secretary of the unit",
+            "ar": "سكرتير الوحدة"
+          }
         ],
-        "tools": [
-          "/portal/quality/dashboard",
-          "/portal/quality/standards",
-          "/portal/quality/review",
-          "/portal/quality/committees",
-          "/portal/quality/improvement"
-        ],
-        "image": "/illustrations/quality/quality-hero.jpg",
-        "location": null,
+        "accreditationStatus": "preparing",
+        "accreditationNote": {
+          "en": "The unit aims to obtain accreditation from the National Authority for Quality Assurance and Accreditation of Education (NAQAAE), followed by international programme accreditation.",
+          "ar": "تهدف الوحدة إلى الحصول على الاعتماد من الهيئة القومية لضمان جودة التعليم والاعتماد (NAQAAE)، ومن ثم الاعتماد البرامجي الدولي."
+        },
+        "guideUrl": "https://innovationuniversity-my.sharepoint.com/:b:/r/personal/mohamed_abdulkhaliq_iu_edu_eg/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmohamed%5Fabdulkhaliq%5Fiu%5Fedu%5Feg%2FDocuments%2FQuality%20Assurance%2F%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D9%88%D8%AD%D8%AF%D8%A9%20%D8%B6%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF%20%D9%85%D8%AC%D9%84%D8%B3%20%D9%83%D9%84%D9%8A%D8%A9%20%D8%B1%D9%82%D9%85%2012%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%2030%20%D8%A3%D8%BA%D8%B3%D8%B7%D8%B3%202026%2Epdf&parent=%2Fpersonal%2Fmohamed%5Fabdulkhaliq%5Fiu%5Fedu%5Feg%2FDocuments%2FQuality%20Assurance&share=cQo4XgjDgdy9TJ2OubyV0QwnEgUCdPd6zUjjF%2DBFMiHtamYtUw",
+        "guideLabel": {
+          "en": "Internal regulations of the Quality Assurance and Accreditation Unit",
+          "ar": "اللائحة الداخلية لوحدة ضمان الجودة والاعتماد"
+        },
+        "guideNote": {
+          "en": "Approved by Faculty Council no. (12) on 30 August 2026 · PDF, in Arabic",
+          "ar": "معتمدة من مجلس الكلية رقم (12) بتاريخ 30 أغسطس 2026 · ملف PDF"
+        },
+        "headId": null,
+        "memberIds": [],
+        "location": {
+          "en": "Third floor, room D3.9, faculty building",
+          "ar": "الدور الثالث، غرفة D3.9، مبنى الكلية"
+        },
         "hours": null,
         "email": null,
         "phone": null,
@@ -12390,10 +12507,18 @@
           "en": "Quality assurance & accreditation",
           "ar": "ضمان الجودة والاعتماد"
         },
+        "tools": [
+          "/portal/quality/dashboard",
+          "/portal/quality/standards",
+          "/portal/quality/review",
+          "/portal/quality/committees",
+          "/portal/quality/improvement"
+        ],
+        "image": "/illustrations/quality/quality-hero.jpg",
         "media": [],
         "order": 1,
         "status": "published",
-        "illustrative": true
+        "illustrative": false
       },
       {
         "archived": false,
@@ -16491,8 +16616,7 @@
         "track": null,
         "order": 5,
         "status": "published",
-        "illustrative": true,
-        "unitId": "unit-quality"
+        "illustrative": true
       },
       {
         "archived": false,
@@ -16519,8 +16643,7 @@
         "track": null,
         "order": 6,
         "status": "published",
-        "illustrative": true,
-        "unitId": "unit-quality"
+        "illustrative": true
       },
       {
         "archived": false,

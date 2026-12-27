@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { previewAs } from "./helpers";
 
-const PAGES = ["/", "/academic/departments/computer-science", "/academic/faculty", "/news", "/events", "/contact", "/login", "/dean-message", "/leadership", "/units-and-centres", "/units-and-centres/graduation-projects-unit"];
+const PAGES = ["/", "/academic/departments/computer-science", "/academic/faculty", "/news", "/events", "/contact", "/login", "/dean-message", "/leadership", "/units-and-centres", "/units-and-centres/graduation-projects-unit", "/units-and-centres/quality-assurance-unit"];
 
 test("mobile: no horizontal overflow on public pages", async ({ page }) => {
   for (const path of PAGES) {

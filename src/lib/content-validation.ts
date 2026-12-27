@@ -30,7 +30,7 @@ function audienceIssues(a: unknown): ValidationIssue[] {
   return out;
 }
 
-const LINK_FIELDS = ["url", "scholarUrl", "pdfUrl", "website", "registrationUrl", "ctaHref", "link"];
+const LINK_FIELDS = ["url", "scholarUrl", "pdfUrl", "website", "registrationUrl", "ctaHref", "link", "guideUrl"];
 
 export type ValidationIssue = { field: string; message: string };
 

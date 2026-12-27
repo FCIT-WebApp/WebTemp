@@ -80,13 +80,32 @@ test("units and centres: grouped directory, filter from the menu, unit page with
   await expect(page.locator("[data-unit-group]")).toHaveCount(1);
   await page.goto("/units-and-centres?group=unknown");
   await expect(page.locator("[data-unit-group]")).toHaveCount(4);
-  await page.goto("/units-and-centres/quality-assurance-unit");
+  await page.goto("/units-and-centres/academic-advising-and-student-support-unit");
   await expect(page.locator("main")).toContainText("Illustrative example");
-  for (const s of ["about", "vision", "services", "goals", "team", "documents"]) await expect(page.locator(`[data-section=${s}]`)).toBeVisible();
+  for (const s of ["about", "vision", "services", "goals", "team"]) await expect(page.locator(`[data-section=${s}]`)).toBeVisible();
   await expect(page.locator("[data-unit-contact]")).toContainText("have not been published yet");
   await expect(page.locator("[data-unit-signin]")).toBeVisible();
-  await expect(page.locator("#activity")).toContainText("Workshop on preparing quality evidence");
+  await expect(page.locator("#activity article").first()).toBeVisible();
   expect((await page.goto("/units-and-centres/no-such-unit"))?.status()).toBe(404);
+});
+
+test("quality unit: official content from its regulations, in the requested order", async ({ page }) => {
+  await page.goto("/units-and-centres/quality-assurance-unit");
+  await expect(page.locator("h1")).toHaveText("Quality Assurance and Accreditation Unit");
+  const sections = await page.locator("[data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")));
+  expect(sections).toEqual(["about", "vision", "goals", "committees", "structure", "accreditation", "guide"]);
+  await expect(page.locator("main")).not.toContainText(/Illustrative example|Example profile/);
+  const committees = page.locator("[data-section=committees] details");
+  await expect(committees).toHaveCount(5);
+  await expect(committees.first().locator("li").first()).toBeHidden();
+  await committees.first().locator("summary").click();
+  await expect(committees.first().locator("li")).toHaveCount(20);
+  await expect(committees.first().locator("li").first()).toBeVisible();
+  await expect(page.locator("[data-org-chart] .org-node")).toHaveCount(9);
+  await expect(page.locator("[data-accreditation=preparing]")).toHaveText("Preparing for accreditation");
+  await expect(page.locator("[data-unit-guide]")).toHaveAttribute("href", /^https:\/\/innovationuniversity-my\.sharepoint\.com\//);
+  await expect(page.locator("[data-unit-guide]")).toHaveAttribute("target", "_blank");
+  await expect(page.locator("[data-unit-contact]")).toContainText("D3.9");
 });
 
 test("faculty directory search and filters; profile pages", async ({ page }) => {

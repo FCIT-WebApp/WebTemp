@@ -12,7 +12,7 @@ import {
 import { L, loc, type LText } from "@/lib/i18n";
 import { NAV_MENUS } from "@/lib/nav";
 import { portalPath } from "@/lib/portal-access";
-import { UNIT_GROUPS, UNIT_KINDS, UNITS_PATH, unitPath } from "@/lib/units";
+import { UNIT_ACCREDITATION, UNIT_GROUPS, UNIT_KINDS, UNITS_PATH, unitPath } from "@/lib/units";
 import { StatusBadgeCell, type EntityDef, type FieldDef } from "./crud-manager";
 import { formatBytes } from "./field-editors";
 
@@ -200,6 +200,14 @@ export const siteUnitsEntity: EntityDef = {
     { key: "goals", label: L("Goals", "الأهداف"), type: "langlist", wide: true },
     { key: "services", label: L("Services and tasks", "الخدمات والمهام"), type: "langlist", wide: true },
     { key: "audience", label: L("Who it serves", "الفئات المستفيدة"), type: "langlist", wide: true },
+    { key: "committees", label: L("Committees and sub-units (heading = name, one task per line)", "اللجان والوحدات الفرعية (العنوان = الاسم، وكل مهمة في سطر)"), type: "sections", wide: true },
+    { key: "structure", label: L("Organisational chart (one post per line; dashes give the level: Board, - Director, -- Deputy)", "الهيكل التنظيمي (منصب في كل سطر، والشرطات تحدد المستوى: مجلس الإدارة، - المدير، -- النائب)"), type: "langlist", wide: true },
+    { key: "board", label: L("Members of the board (by post)", "تشكيل مجلس الإدارة (بالمناصب)"), type: "langlist", wide: true },
+    { key: "accreditationStatus", label: L("Accreditation status (only when officially confirmed)", "حالة الاعتماد (بعد تأكيدها رسمياً فقط)"), type: "select", options: Object.entries(UNIT_ACCREDITATION).map(([value, label]) => ({ value, label })) },
+    { key: "accreditationNote", label: L("About the accreditation", "تفاصيل الاعتماد"), type: "langtext", wide: true },
+    { key: "guideUrl", label: L("Link to the unit's guide or regulations (https://…)", "رابط دليل الوحدة أو لائحتها (https://…)"), type: "text" },
+    { key: "guideLabel", label: L("Name of the guide", "اسم الدليل"), type: "lang" },
+    { key: "guideNote", label: L("Note under the guide (e.g. date of approval)", "ملاحظة أسفل الدليل (مثال: تاريخ الاعتماد)"), type: "lang", wide: true },
     { key: "headId", label: L("Head (faculty profile)", "المدير (ملف عضو هيئة التدريس)"), type: "select", optionsFrom: "staff_members" },
     { key: "memberIds", label: L("Team (faculty profiles)", "فريق العمل (ملفات الأعضاء)"), type: "multiselect", optionsFrom: "staff_members", wide: true },
     { key: "location", label: L("Place", "المكان"), type: "lang" },

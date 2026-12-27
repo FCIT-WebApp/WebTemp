@@ -5,6 +5,7 @@
  * English instruction, the three specialisations, vision, mission and
  * strategic objectives, the Dean's verified biography, contact details,
  * social links) come from src/content/institution.ts, verified on iu.edu.eg.
+ * The quality unit comes from its approved regulations (quality-unit.ts).
  *
  * EVERYTHING ELSE here is ILLUSTRATIVE: fictional people, units, laboratories,
  * projects, publications, partnerships, news, events and activities written
@@ -16,6 +17,7 @@
 
 import { L, type LText } from "../lib/i18n-core";
 import * as INST from "./institution";
+import { QUALITY_UNIT } from "./quality-unit";
 
 type Item = Record<string, unknown>;
 const lt = (en: string, ar: string): LText => L(en, ar);
@@ -684,31 +686,6 @@ const EMPLOYERS = lt("Employers and partners", "جهات التوظيف والش
 
 const UNITS: U[] = [
   {
-    id: "unit-quality", slug: "quality-assurance-unit", kind: "unit", group: "quality",
-    name: lt("Quality Assurance Unit", "وحدة ضمان الجودة"),
-    summary: lt("Supports departments in documenting, reviewing and improving their programmes and courses.", "تساند الأقسام في توثيق برامجها ومقرراتها ومراجعتها وتحسينها."),
-    overview: lt(
-      "The unit is the faculty's reference point for quality work. It helps each department describe its programmes and courses clearly, collect evidence as the year goes on, and turn review findings into practical improvements.\n\nIt works with the faculty's committees rather than in place of them: departments own their evidence, and the unit provides the templates, training and follow-up.",
-      "الوحدة هي المرجع في أعمال الجودة بالكلية، فهي تساعد كل قسم على توصيف برامجه ومقرراته بوضوح، وجمع الأدلة على مدار العام، وتحويل نتائج المراجعة إلى تحسينات عملية.\n\nوتعمل الوحدة مع لجان الكلية ولا تحل محلها: فالأدلة مسؤولية الأقسام، بينما توفر الوحدة النماذج والتدريب والمتابعة."),
-    vision: lt("Quality as a daily habit in teaching, research and services.", "أن تكون الجودة ممارسة يومية في التدريس والبحث والخدمات."),
-    mission: lt("Give every department simple tools and timely support to assess its work and improve it.", "تزويد كل قسم بأدوات سهلة ودعم في الوقت المناسب لتقييم عمله وتحسينه."),
-    goals: [
-      lt("Keep programme and course specifications complete and up to date", "استكمال توصيف البرامج والمقررات وتحديثه بانتظام"),
-      lt("Build a culture of self-assessment in all departments", "ترسيخ ثقافة التقييم الذاتي في جميع الأقسام"),
-      lt("Follow improvement plans until they are completed", "متابعة خطط التحسين حتى اكتمالها"),
-    ],
-    services: [
-      lt("Templates and guidance for programme and course files", "نماذج وإرشادات لملفات البرامج والمقررات"),
-      lt("Internal review of documents before submission", "مراجعة داخلية للوثائق قبل تقديمها"),
-      lt("Workshops on preparing evidence", "ورش عمل عن إعداد الأدلة"),
-      lt("Follow-up of improvement plans", "متابعة خطط التحسين"),
-    ],
-    audience: [STAFF, TEACHING_ASSISTANTS, EMPLOYEES], headId: "stf-09", memberIds: ["stf-06", "stf-10"],
-    link: ["/quality-assurance", lt("Quality assurance & accreditation", "ضمان الجودة والاعتماد")],
-    tools: ["/portal/quality/dashboard", "/portal/quality/standards", "/portal/quality/review", "/portal/quality/committees", "/portal/quality/improvement"],
-    image: IMG("quality/quality-hero"),
-  },
-  {
     id: "unit-strategic", slug: "strategic-planning-unit", kind: "unit", group: "quality",
     name: lt("Strategic Planning Unit", "وحدة التخطيط الاستراتيجي"),
     summary: lt("Turns the faculty's strategic objectives into yearly plans with clear indicators.", "تحوّل الأهداف الاستراتيجية للكلية إلى خطط سنوية بمؤشرات واضحة."),
@@ -948,19 +925,19 @@ const UNITS: U[] = [
 
 /** News, events and documents shown on a unit's page (record id → unit id). */
 const UNIT_OF: Record<string, string> = {
-  "n-hackathon": "unit-innovation", "n-security-week": "unit-it", "n-industry-day": "unit-careers", "n-orientation": "unit-advising", "n-quality-workshop": "unit-quality",
+  "n-hackathon": "unit-innovation", "n-security-week": "unit-it", "n-industry-day": "unit-careers", "n-orientation": "unit-advising",
   "ev-hackathon": "unit-innovation", "ev-security-week": "unit-it", "ev-industry-day": "unit-careers", "ev-orientation": "unit-advising", "ev-capstone-expo": "unit-projects",
-  "doc-quality-policy": "unit-quality", "doc-self-study": "unit-quality",
 };
 const withUnit = (list: Item[]): Item[] => list.map((x) => (UNIT_OF[String(x.id)] ? { ...x, unitId: UNIT_OF[String(x.id)] } : x));
 
+/** The quality unit has official content (its approved regulations); the others are examples. */
 function units(): Item[] {
-  return UNITS.map(({ link, gallery, ...u }, i) => ({
+  return [QUALITY_UNIT, ...UNITS.map(({ link, gallery, ...u }, i) => ({
     ...u, location: null, hours: null, email: null, phone: null, website: null,
     link: link?.[0] ?? null, linkLabel: link?.[1] ?? null,
     media: (gallery ?? []).map((p, j) => img(`${u.id}-m${j + 1}`, IMG(p), lt(`${u.name.en} — illustration ${j + 1}`, `${u.name.ar} — رسم توضيحي ${j + 1}`))),
-    order: i + 1, ...PUBLISHED,
-  }));
+    order: i + 2, ...PUBLISHED,
+  }))];
 }
 
 /** All illustrative collections for the demo store (replace sample keys). */

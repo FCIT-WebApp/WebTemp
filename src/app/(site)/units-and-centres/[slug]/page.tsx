@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ExternalLink } from "lucide-react";
+import { BadgeCheck, Check, ChevronDown, ExternalLink, FileText } from "lucide-react";
 import { pageCtx, items, type SP } from "@/server/content/page-context";
 import { allowedActions } from "@/server/manage";
 import { getPublic, sortByDateDesc, type Item } from "@/server/content/site";
-import { UNIT_GROUPS, UNIT_KINDS, UNITS_PATH, unitPath } from "@/lib/units";
+import { UNIT_ACCREDITATION, UNIT_GROUPS, UNIT_KINDS, UNITS_PATH, parseOutline, unitPath } from "@/lib/units";
 import { workspaceGroups } from "@/components/site/workspace-menu";
 import {
   PageHeader, Section, tr, ContentCard, DocumentList, DraftBadge, EventMeta, ForYou, IllustrativeBadge, InfoNote, MediaGallery, Portrait, fmtDate,
 } from "@/components/site/blocks";
 import { Prose } from "@/components/site/ui";
+import { OrgChart } from "@/components/site/org-chart";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<SP> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,6 +36,11 @@ export default async function UnitPage({ params, searchParams }: Props) {
   const team = ((u.memberIds ?? []) as string[]).filter((id) => id !== u.headId).map(person).filter(Boolean) as Item[];
   const list = (v: unknown): unknown[] => (Array.isArray(v) ? v.filter((x) => tr(x, lang).trim()) : []);
   const goals = list(u.goals), services = list(u.services), audience = list(u.audience);
+  const committees = ((Array.isArray(u.committees) ? u.committees : []) as Record<string, string>[])
+    .map((c) => ({ key: c.key, name: tr({ en: c.title_en ?? "", ar: c.title_ar ?? "" }, lang), tasks: tr({ en: c.body_en ?? "", ar: c.body_ar ?? "" }, lang).split(/\n+/).map((x) => x.trim()).filter(Boolean) }))
+    .filter((c) => c.name);
+  const chart = parseOutline(u.structure), board = list(u.board);
+  const accreditation = UNIT_ACCREDITATION[u.accreditationStatus];
   const mine = (rows: Item[]) => rows.filter((x) => x.unitId === u.id);
   const unitDocs = mine(docs), unitNews = sortByDateDesc(mine(news)).slice(0, 3), unitEvents = sortByDateDesc(mine(events), "startsAt").slice(0, 3);
   const siblings = units.filter((x) => x.group === u.group && x.id !== u.id);
@@ -83,6 +89,36 @@ export default async function UnitPage({ params, searchParams }: Props) {
                 <ul className="mt-4 list-disc space-y-2 ps-5 text-[15px] leading-relaxed marker:text-brand">{goals.map((x, i) => <li key={i}>{tr(x, lang)}</li>)}</ul>
               </section>
             )}
+            {committees.length > 0 && (
+              <section data-section="committees"><h2 className={h2}>{t("Committees and units", "اللجان والوحدات")}</h2>
+                <ul className="mt-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">{committees.map((c, i) => {
+                  const title = <><span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-[13px] font-semibold text-brand" aria-hidden>{i + 1}</span><span className="min-w-0 flex-1 font-semibold text-brand-ink">{c.name}</span></>;
+                  return (
+                    <li key={c.key ?? i}>
+                      {c.tasks.length === 0 ? <p className="flex items-center gap-3 p-4">{title}</p> : (
+                        <details className="group">
+                          <summary className="flex cursor-pointer list-none items-center gap-3 p-4 hover:bg-brand-soft/50 [&::-webkit-details-marker]:hidden">{title}
+                            <span className="shrink-0 text-[12.5px] text-ink-soft">{t(`Tasks: ${c.tasks.length}`, `المهام: ${c.tasks.length}`)}</span>
+                            <ChevronDown className="size-4 shrink-0 text-brand transition-transform group-open:rotate-180" aria-hidden />
+                          </summary>
+                          <ul className="list-disc space-y-1.5 pb-5 pe-5 ps-[4.25rem] text-[14px] leading-relaxed marker:text-brand">{c.tasks.map((x, j) => <li key={j}>{x}</li>)}</ul>
+                        </details>
+                      )}
+                    </li>
+                  );
+                })}</ul>
+              </section>
+            )}
+            {(chart.length > 0 || board.length > 0) && (
+              <section data-section="structure"><h2 className={h2}>{t("Organisational structure", "الهيكل التنظيمي")}</h2>
+                {chart.length > 0 && <OrgChart nodes={chart} lang={lang} className="mt-4" />}
+                {board.length > 0 && (
+                  <div className="mt-5 rounded-xl border border-line bg-white p-5" data-unit-board><h3 className="font-semibold text-brand-ink">{t("Members of the board", "تشكيل مجلس الإدارة")}</h3>
+                    <ul className="mt-3 grid list-disc gap-x-8 gap-y-1.5 ps-5 text-[14px] leading-relaxed marker:text-brand sm:grid-cols-2">{board.map((x, i) => <li key={i}>{tr(x, lang)}</li>)}</ul>
+                  </div>
+                )}
+              </section>
+            )}
             {team.length > 0 && (
               <section data-section="team"><h2 className={h2}>{t("Team", "فريق العمل")}</h2>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">{team.map((s) => (
@@ -91,6 +127,23 @@ export default async function UnitPage({ params, searchParams }: Props) {
                     <span className="min-w-0"><Link href={`/academic/faculty/${s.slug}`} className="font-semibold text-brand-ink after:absolute after:inset-0 hover:underline">{tr(s.name, lang)}</Link><span className="block text-[13px] text-ink-soft">{tr(s.position, lang)}</span></span>
                   </li>
                 ))}</ul>
+              </section>
+            )}
+            {(accreditation || tr(u.accreditationNote, lang)) && (
+              <section data-section="accreditation"><h2 className={h2}>{t("Accreditation status", "حالة الاعتماد")}</h2>
+                <div className="mt-4 rounded-xl border border-line bg-white p-5">
+                  {accreditation && <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[14px] font-semibold text-brand-ink" data-accreditation={u.accreditationStatus}>{u.accreditationStatus === "accredited" && <BadgeCheck className="size-4 text-brand" aria-hidden />}{tr(accreditation, lang)}</p>}
+                  {tr(u.accreditationNote, lang) && <Prose text={tr(u.accreditationNote, lang)} className="mt-3 first:mt-0" />}
+                </div>
+              </section>
+            )}
+            {u.guideUrl && (
+              <section data-section="guide"><h2 className={h2}>{t("Unit guide", "دليل الوحدة")}</h2>
+                <div className="mt-4 flex flex-col gap-4 rounded-xl border border-line bg-white p-5 sm:flex-row sm:items-center">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand" aria-hidden><FileText className="size-6" /></span>
+                  <div className="min-w-0 flex-1"><p className="text-[15.5px] font-semibold text-brand-ink">{tr(u.guideLabel, lang) || t("Guide", "الدليل")}</p>{tr(u.guideNote, lang) && <p className="mt-1 text-[13px] text-ink-soft">{tr(u.guideNote, lang)}</p>}</div>
+                  <a href={u.guideUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-brand px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-brand-hover" data-unit-guide>{t("Open the guide", "افتح الدليل")} <ExternalLink className="size-4" aria-hidden /><span className="sr-only">{t("(opens in a new tab)", "(يفتح في نافذة جديدة)")}</span></a>
+                </div>
               </section>
             )}
             {unitDocs.length > 0 && <section data-section="documents"><h2 className={`${h2} mb-4`}>{t("Documents", "الوثائق")}</h2><DocumentList docs={unitDocs} lang={lang} /></section>}

@@ -96,7 +96,7 @@ Contact  /contact
   - `/laboratories` → `/academic/laboratories`
   - `/regulations` → `/academic/regulations`
   - `/units-and-centers*`, `/units` → `/units-and-centres`
-- **Units & Centres** (added 27 Dec 2026): groups and types are defined in `src/lib/units.ts`; units are edited in the CMS (collection `units`). News, events and documents appear on a unit's page through their `unitId` field. All seeded units are illustrative until the faculty provides its official list. The bar holds 11 items at most, so screens narrower than 1280px use the drawer.
+- **Units & Centres** (added 27 Dec 2026): groups and types are defined in `src/lib/units.ts`; units are edited in the CMS (collection `units`). News, events and documents appear on a unit's page through their `unitId` field. The Quality Assurance and Accreditation Unit has official content from its regulations (`src/content/quality-unit.ts`: committees, organisational chart, board, accreditation status, guide link); the other seeded units are illustrative until the faculty provides its official list. The bar holds 11 items at most, so screens narrower than 1280px use the drawer.
 - Old portal copies (`/portal/staff/*`, `/portal/college/home`…) redirect to the real pages.
 
 ## 4. Role–permission matrix
