@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { previewAs } from "./helpers";
 
-const PAGES = ["/", "/academic/departments/computer-science", "/academic/faculty", "/news", "/events", "/contact", "/login", "/dean-message", "/leadership"];
+const PAGES = ["/", "/academic/departments/computer-science", "/academic/faculty", "/news", "/events", "/contact", "/login", "/dean-message", "/leadership", "/units-and-centres", "/units-and-centres/graduation-projects-unit"];
 
 test("mobile: no horizontal overflow on public pages", async ({ page }) => {
   for (const path of PAGES) {
@@ -15,11 +15,13 @@ test("mobile: menu drawer lists every navigation item and, when signed in, the w
   await page.goto("/");
   await page.getByRole("button", { name: "Open menu" }).click();
   const nav = page.getByRole("dialog");
-  for (const item of ["Home", "Faculty Identity", "Academic", "Research", "Partnerships", "News & Events", "Student Activities", "Quality Assurance", "Contact"]) {
+  for (const item of ["Home", "Faculty Identity", "Academic", "Research", "Units & Centres", "Partnerships", "News & Events", "Student Activities", "Contact"]) {
     await expect(nav.getByRole("link", { name: item, exact: true })).toBeVisible();
   }
   await nav.getByRole("button", { name: "Academic — menu" }).click();
   await expect(nav.getByRole("link", { name: "Study Plans" })).toBeVisible();
+  await nav.getByRole("button", { name: "Units & Centres — menu" }).click();
+  await expect(nav.getByRole("link", { name: "Quality Assurance", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await previewAs(page, "demo-dean");
   await page.getByRole("button", { name: "Open menu" }).click();

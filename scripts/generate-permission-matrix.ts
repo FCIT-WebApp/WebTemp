@@ -17,7 +17,7 @@ const cell = (role: string, mod: string) => {
   if (!m) return "·";
   return A.filter((a) => m[a]).map((a) => short[a] + sc[m[a]!]).join("") || "·";
 };
-const focus = ["pages", "hero_slides", "news", "events", "announcements", "student_activities", "partnerships", "social_links", "academic_documents",
+const focus = ["pages", "hero_slides", "news", "events", "announcements", "student_activities", "partnerships", "units", "social_links", "academic_documents",
   "departments", "programs", "staff_members", "labs", "research_projects", "publications", "evidence", "kpis", "students", "requests", "contact_messages",
   "users", "security", "audit", "settings"];
 const roles = ROLES.map((r) => r.key);

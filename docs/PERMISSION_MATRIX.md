@@ -35,6 +35,7 @@ Legend: V view · C create · E edit · D delete · A approve · P publish. Scop
 | Announcements (`announcements`) | VCEDAP | VCEDAP | · | VCEDAP | VCE | · | · | · | · | · | VCED | VCED | · |
 | Student activities (website) (`student_activities`) | VCEDAP | VCEDAP | · | VCEDAP | · | · | VᵈCᵈEᵈ | · | · | · | VCED | VCED | · |
 | Partnerships (`partnerships`) | VCEDAP | VCEDAP | · | VCEDAP | · | · | · | · | · | · | · | VCED | · |
+| Units & centres (`units`) | VCEDAP | VCEDAP | · | VCEDAP | · | · | · | · | · | · | · | VCED | · |
 | Social links (`social_links`) | VCEDAP | VCEDAP | · | VCEDAP | · | · | · | · | · | · | · | VCED | · |
 | Academic documents (regulations, study plans, quality) (`academic_documents`) | VCEDAP | VCEDAP | · | VCEDAP | VCE | · | VᵈCᵈEᵈ | VᵈCᵈEᵈ | · | · | · | VCED | · |
 | Departments (`departments`) | VCEDAP | VCEDAP | V | VCE | V | V | VEᵈ | V | V | V | · | V | V |

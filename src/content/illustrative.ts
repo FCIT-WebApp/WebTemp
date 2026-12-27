@@ -6,7 +6,7 @@
  * strategic objectives, the Dean's verified biography, contact details,
  * social links) come from src/content/institution.ts, verified on iu.edu.eg.
  *
- * EVERYTHING ELSE here is ILLUSTRATIVE: fictional people, laboratories,
+ * EVERYTHING ELSE here is ILLUSTRATIVE: fictional people, units, laboratories,
  * projects, publications, partnerships, news, events and activities written
  * so every page can be demonstrated. Each record has `illustrative: true`
  * and the website labels it on screen. No text is attributed to the real
@@ -664,6 +664,305 @@ function students(): Item[] {
   }];
 }
 
+/* ---------------------------------------------------------------------------
+ * Units & centres (illustrative — the faculty has not published its official
+ * list; heads are the fictional staff above and contact details stay empty)
+ * -------------------------------------------------------------------------*/
+
+type U = {
+  id: string; slug: string; kind: "unit" | "centre" | "office"; group: string; name: LText; summary: LText; overview: LText;
+  vision: LText; mission: LText; goals: LText[]; services: LText[]; audience: LText[]; headId: string; memberIds: string[];
+  link?: [string, LText]; tools: string[]; image: string; gallery?: string[];
+};
+
+const STUDENTS = lt("Students", "الطلاب");
+const STAFF = lt("Faculty members", "أعضاء هيئة التدريس");
+const TEACHING_ASSISTANTS = lt("Teaching assistants", "الهيئة المعاونة");
+const EMPLOYEES = lt("Administrative staff", "العاملون بالكلية");
+const GRADUATES = lt("Graduates", "الخريجون");
+const EMPLOYERS = lt("Employers and partners", "جهات التوظيف والشركاء");
+
+const UNITS: U[] = [
+  {
+    id: "unit-quality", slug: "quality-assurance-unit", kind: "unit", group: "quality",
+    name: lt("Quality Assurance Unit", "وحدة ضمان الجودة"),
+    summary: lt("Supports departments in documenting, reviewing and improving their programmes and courses.", "تساند الأقسام في توثيق برامجها ومقرراتها ومراجعتها وتحسينها."),
+    overview: lt(
+      "The unit is the faculty's reference point for quality work. It helps each department describe its programmes and courses clearly, collect evidence as the year goes on, and turn review findings into practical improvements.\n\nIt works with the faculty's committees rather than in place of them: departments own their evidence, and the unit provides the templates, training and follow-up.",
+      "الوحدة هي المرجع في أعمال الجودة بالكلية، فهي تساعد كل قسم على توصيف برامجه ومقرراته بوضوح، وجمع الأدلة على مدار العام، وتحويل نتائج المراجعة إلى تحسينات عملية.\n\nوتعمل الوحدة مع لجان الكلية ولا تحل محلها: فالأدلة مسؤولية الأقسام، بينما توفر الوحدة النماذج والتدريب والمتابعة."),
+    vision: lt("Quality as a daily habit in teaching, research and services.", "أن تكون الجودة ممارسة يومية في التدريس والبحث والخدمات."),
+    mission: lt("Give every department simple tools and timely support to assess its work and improve it.", "تزويد كل قسم بأدوات سهلة ودعم في الوقت المناسب لتقييم عمله وتحسينه."),
+    goals: [
+      lt("Keep programme and course specifications complete and up to date", "استكمال توصيف البرامج والمقررات وتحديثه بانتظام"),
+      lt("Build a culture of self-assessment in all departments", "ترسيخ ثقافة التقييم الذاتي في جميع الأقسام"),
+      lt("Follow improvement plans until they are completed", "متابعة خطط التحسين حتى اكتمالها"),
+    ],
+    services: [
+      lt("Templates and guidance for programme and course files", "نماذج وإرشادات لملفات البرامج والمقررات"),
+      lt("Internal review of documents before submission", "مراجعة داخلية للوثائق قبل تقديمها"),
+      lt("Workshops on preparing evidence", "ورش عمل عن إعداد الأدلة"),
+      lt("Follow-up of improvement plans", "متابعة خطط التحسين"),
+    ],
+    audience: [STAFF, TEACHING_ASSISTANTS, EMPLOYEES], headId: "stf-09", memberIds: ["stf-06", "stf-10"],
+    link: ["/quality-assurance", lt("Quality assurance & accreditation", "ضمان الجودة والاعتماد")],
+    tools: ["/portal/quality/dashboard", "/portal/quality/standards", "/portal/quality/review", "/portal/quality/committees", "/portal/quality/improvement"],
+    image: IMG("quality/quality-hero"),
+  },
+  {
+    id: "unit-strategic", slug: "strategic-planning-unit", kind: "unit", group: "quality",
+    name: lt("Strategic Planning Unit", "وحدة التخطيط الاستراتيجي"),
+    summary: lt("Turns the faculty's strategic objectives into yearly plans with clear indicators.", "تحوّل الأهداف الاستراتيجية للكلية إلى خطط سنوية بمؤشرات واضحة."),
+    overview: lt(
+      "The unit coordinates how the strategic plan is prepared, carried out and reviewed. It brings departments and services together to agree on yearly priorities, assigns each initiative to an owner, and reports progress in a form that decision makers can use.",
+      "تنسق الوحدة إعداد الخطة الاستراتيجية وتنفيذها ومراجعتها، فتجمع الأقسام والإدارات للاتفاق على أولويات كل عام، وتحدد مسؤولاً عن كل مبادرة، وتعرض مدى التقدم بصورة تساعد متخذي القرار."),
+    vision: lt("Decisions guided by a shared plan and reliable data.", "قرارات تستند إلى خطة مشتركة وبيانات موثوقة."),
+    mission: lt("Help the faculty choose its priorities, plan for them and learn from the results.", "مساعدة الكلية على تحديد أولوياتها والتخطيط لها والتعلم من نتائجها."),
+    goals: [
+      lt("Link department plans to the faculty's strategic objectives", "ربط خطط الأقسام بالأهداف الاستراتيجية للكلية"),
+      lt("Define measurable indicators for every initiative", "تحديد مؤشرات قابلة للقياس لكل مبادرة"),
+      lt("Review progress regularly and adjust plans", "مراجعة التقدم دورياً وتعديل الخطط عند الحاجة"),
+    ],
+    services: [
+      lt("Planning sessions with departments", "جلسات تخطيط مع الأقسام"),
+      lt("Analysis of strengths, weaknesses, opportunities and risks", "تحليل نقاط القوة والضعف والفرص والمخاطر"),
+      lt("Progress reports on indicators", "تقارير متابعة المؤشرات"),
+    ],
+    audience: [STAFF, EMPLOYEES], headId: "stf-13", memberIds: ["stf-01", "stf-05"],
+    link: ["/faculty-identity", lt("Vision, mission and strategic objectives", "الرؤية والرسالة والأهداف الاستراتيجية")],
+    tools: ["/portal/quality/strategic", "/portal/quality/kpis"], image: IMG("academic/academic-hero"),
+  },
+  {
+    id: "unit-measurement", slug: "measurement-and-evaluation-unit", kind: "unit", group: "quality",
+    name: lt("Measurement & Evaluation Unit", "وحدة القياس والتقويم"),
+    summary: lt("Advises on fair assessment and analyses exam results and survey feedback.", "تقدم المشورة في بناء تقييم عادل، وتحلل نتائج الامتحانات وآراء الاستبيانات."),
+    overview: lt(
+      "The unit helps faculty members design assessments that measure the intended learning outcomes. After each examination period it studies the results, and it runs the surveys through which students and staff share their views.",
+      "تساعد الوحدة أعضاء هيئة التدريس على تصميم تقييمات تقيس مخرجات التعلم المستهدفة، وتدرس النتائج بعد كل فترة امتحانات، وتدير الاستبيانات التي يعبر من خلالها الطلاب والعاملون عن آرائهم."),
+    vision: lt("Assessment that is fair, clear and useful for learning.", "تقييم عادل وواضح يفيد عملية التعلم."),
+    mission: lt("Improve how learning is measured, and make sure the results lead to better teaching.", "تطوير أساليب قياس التعلم والاستفادة من نتائجها في تحسين التدريس."),
+    goals: [
+      lt("Align examinations with learning outcomes", "مواءمة الامتحانات مع مخرجات التعلم"),
+      lt("Help develop question banks", "المساعدة في إعداد بنوك الأسئلة"),
+      lt("Report survey results to departments in good time", "إبلاغ الأقسام بنتائج الاستبيانات في الوقت المناسب"),
+    ],
+    services: [
+      lt("Review of examination papers against a checklist", "مراجعة الأوراق الامتحانية وفق قائمة معايير"),
+      lt("Statistical analysis of results", "التحليل الإحصائي للنتائج"),
+      lt("Course and service surveys", "استبيانات المقررات والخدمات"),
+      lt("Training on writing questions and rubrics", "التدريب على كتابة الأسئلة ومعايير التصحيح"),
+    ],
+    audience: [STAFF, TEACHING_ASSISTANTS, STUDENTS], headId: "stf-10", memberIds: ["stf-02", "stf-11"],
+    tools: ["/portal/surveys/my", "/portal/surveys/library"], image: IMG("labs/lab-data"),
+  },
+  {
+    id: "unit-advising", slug: "academic-advising-and-student-support-unit", kind: "unit", group: "students",
+    name: lt("Academic Advising & Student Support Unit", "وحدة الإرشاد الأكاديمي ودعم الطلاب"),
+    summary: lt("Helps students plan their studies, choose courses and find support when they need it.", "تساعد الطلاب على تخطيط دراستهم واختيار مقرراتهم والحصول على الدعم عند الحاجة."),
+    overview: lt(
+      "Every student has an academic adviser; the unit makes sure that this relationship works. It prepares advisers, follows students who need extra help, and explains the academic regulations in plain language.\n\nStudents can also turn to the unit when personal circumstances affect their studies. Conversations are treated with respect for privacy.",
+      "لكل طالب مرشد أكاديمي، والوحدة هي التي تتابع نجاح هذه العلاقة: فهي تهيئ المرشدين، وتتابع الطلاب الذين يحتاجون إلى مساعدة إضافية، وتشرح اللائحة الأكاديمية بلغة بسيطة.\n\nويمكن للطلاب اللجوء إلى الوحدة أيضاً عندما تؤثر ظروفهم الشخصية في دراستهم، مع احترام خصوصيتهم."),
+    vision: lt("No student faces a study problem alone.", "ألا يواجه أي طالب صعوبة دراسية بمفرده."),
+    mission: lt("Offer timely advice that helps each student progress with confidence.", "تقديم مشورة في وقتها تساعد كل طالب على التقدم بثقة."),
+    goals: [
+      lt("Regular contact between students and their advisers", "تواصل منتظم بين الطلاب ومرشديهم"),
+      lt("Early support for students at risk of falling behind", "دعم مبكر للطلاب المعرضين للتعثر"),
+      lt("Clear information about regulations and study plans", "معلومات واضحة عن اللائحة والخطط الدراسية"),
+    ],
+    services: [
+      lt("Advice on course registration", "المشورة عند تسجيل المقررات"),
+      lt("Help in choosing a specialisation", "المساعدة في اختيار التخصص"),
+      lt("Follow-up plans for students who need support", "خطط متابعة للطلاب المحتاجين إلى دعم"),
+      lt("Welcome programme for new students", "برنامج استقبال الطلاب الجدد"),
+    ],
+    audience: [STUDENTS], headId: "stf-07", memberIds: ["stf-04", "stf-12", "stf-16"],
+    link: ["/academic/regulations", lt("Academic regulations", "اللائحة الأكاديمية")],
+    tools: ["/portal/dashboard/student", "/portal/students/advising", "/portal/forms/submit", "/portal/forms/requests"], image: IMG("events/event-4"),
+  },
+  {
+    id: "unit-careers", slug: "field-training-and-career-guidance-unit", kind: "unit", group: "students",
+    name: lt("Field Training & Career Guidance Unit", "وحدة التدريب الميداني والتوجيه المهني"),
+    summary: lt("Connects students with training places and prepares them for their first job.", "تصل الطلاب بفرص التدريب وتؤهلهم لأول وظيفة."),
+    overview: lt(
+      "The unit organises field training from the first announcement to the final report. It agrees training plans with host organisations, supervises students together with their departments, and collects feedback from both sides.\n\nDuring the year it also offers practical sessions on writing a CV, preparing for interviews and presenting project work.",
+      "تنظم الوحدة التدريب الميداني من الإعلان عنه حتى التقرير النهائي، فتتفق على خطط التدريب مع الجهات المستضيفة، وتشرف على الطلاب بالتعاون مع أقسامهم، وتجمع الملاحظات من الطرفين.\n\nكما تقدم خلال العام جلسات عملية عن كتابة السيرة الذاتية والاستعداد للمقابلات وعرض المشروعات."),
+    vision: lt("Graduates who are ready for work before they graduate.", "طلاب جاهزون لسوق العمل قبل تخرجهم."),
+    mission: lt("Link what students learn in class to real professional experience.", "ربط ما يتعلمه الطلاب في قاعات الدراسة بخبرة مهنية حقيقية."),
+    goals: [
+      lt("Offer suitable training places in every specialisation", "توفير فرص تدريب مناسبة في كل تخصص"),
+      lt("Assess training against clear outcomes", "تقييم التدريب وفق مخرجات واضحة"),
+      lt("Develop job-search and communication skills", "تنمية مهارات البحث عن عمل والتواصل"),
+    ],
+    services: [
+      lt("Announcement of training opportunities", "الإعلان عن فرص التدريب"),
+      lt("Supervision and assessment of field training", "الإشراف على التدريب الميداني وتقييمه"),
+      lt("CV and interview preparation", "إعداد السيرة الذاتية والاستعداد للمقابلات"),
+      lt("Meetings with employers", "لقاءات مع جهات التوظيف"),
+    ],
+    audience: [STUDENTS, GRADUATES, EMPLOYERS], headId: "stf-03", memberIds: ["stf-08", "stf-12"],
+    link: ["/partnerships", lt("Partnerships", "الشراكات")],
+    tools: ["/portal/students/requests", "/portal/forms/submit"], image: IMG("events/event-5"),
+  },
+  {
+    id: "unit-alumni", slug: "alumni-office", kind: "office", group: "students",
+    name: lt("Alumni Office", "مكتب شؤون الخريجين"),
+    summary: lt("Keeps graduates in touch with the faculty and with one another.", "يحافظ على تواصل الخريجين مع الكلية ومع بعضهم."),
+    overview: lt(
+      "The office is the graduates' contact point after they leave. It keeps their contact details up to date with their consent, invites them to faculty events and asks for their opinion on how well their studies prepared them for work.",
+      "المكتب هو حلقة الوصل مع الخريجين بعد مغادرتهم الكلية، فهو يحدّث بيانات التواصل معهم بموافقتهم، ويدعوهم إلى فعاليات الكلية، ويستطلع آراءهم في مدى إعداد الدراسة لهم لسوق العمل."),
+    vision: lt("An active community that lasts beyond graduation.", "مجتمع خريجين نشط يستمر بعد التخرج."),
+    mission: lt("Support graduates and bring their experience back to current students.", "دعم الخريجين ونقل خبراتهم إلى الطلاب الحاليين."),
+    goals: [
+      lt("Maintain contact with every graduating class", "استمرار التواصل مع كل دفعة"),
+      lt("Use graduates' feedback to improve programmes", "الاستفادة من آراء الخريجين في تطوير البرامج"),
+      lt("Encourage graduates to mentor students", "تشجيع الخريجين على توجيه الطلاب"),
+    ],
+    services: [
+      lt("Graduate surveys", "استبيانات الخريجين"),
+      lt("Alumni meetings", "لقاءات الخريجين"),
+      lt("Sharing job openings with graduates", "إطلاع الخريجين على فرص العمل"),
+    ],
+    audience: [GRADUATES, STUDENTS], headId: "stf-15", memberIds: ["stf-16"],
+    tools: ["/portal/surveys/my"], image: IMG("news/news-7"),
+  },
+  {
+    id: "unit-projects", slug: "graduation-projects-unit", kind: "unit", group: "community",
+    name: lt("Applied & Graduation Projects Unit", "وحدة المشروعات التطبيقية ومشروعات التخرج"),
+    summary: lt("Coordinates graduation projects from the first idea to the final presentation.", "تنسق مشروعات التخرج من الفكرة الأولى حتى العرض النهائي."),
+    overview: lt(
+      "The unit publishes the project calendar, collects ideas from departments and partners, and helps teams find a supervisor and the laboratory resources they need. It also organises the final presentations and keeps a record of completed projects so that new teams can build on earlier work.",
+      "تعلن الوحدة الجدول الزمني للمشروعات، وتجمع الأفكار من الأقسام والشركاء، وتساعد الفرق في الوصول إلى المشرف المناسب والموارد المعملية المطلوبة. كما تنظم العروض النهائية، وتحتفظ بسجل للمشروعات المكتملة لتبني عليها الفرق الجديدة."),
+    vision: lt("Projects that solve problems people actually have.", "مشروعات تحل مشكلات حقيقية."),
+    mission: lt("Help student teams deliver well-planned, well-documented and useful projects.", "مساعدة فرق الطلاب على إنجاز مشروعات مخططة وموثقة ومفيدة."),
+    goals: [
+      lt("Fair and transparent project allocation", "توزيع المشروعات بعدالة وشفافية"),
+      lt("More projects based on needs of the community and industry", "زيادة المشروعات المبنية على احتياجات المجتمع والصناعة"),
+      lt("Consistent supervision and assessment", "توحيد أسس الإشراف والتقييم"),
+    ],
+    services: [
+      lt("Project calendar and guidelines", "الجدول الزمني للمشروعات وإرشاداتها"),
+      lt("Registration of teams and supervisors", "تسجيل الفرق والمشرفين"),
+      lt("Organisation of final presentations and exhibitions", "تنظيم العروض النهائية والمعارض"),
+      lt("Archive of completed projects", "أرشيف المشروعات المكتملة"),
+    ],
+    audience: [STUDENTS, STAFF, EMPLOYERS], headId: "stf-02", memberIds: ["stf-03", "stf-08", "stf-11"],
+    link: ["/academic/laboratories", lt("Laboratories", "المعامل")],
+    tools: ["/portal/research/projects", "/portal/labs/directory"], image: IMG("activities/activity-projects"),
+    gallery: ["activities/activity-projects", "activities/activity-workshop"],
+  },
+  {
+    id: "unit-innovation", slug: "innovation-and-entrepreneurship-unit", kind: "unit", group: "community",
+    name: lt("Innovation & Entrepreneurship Unit", "وحدة الابتكار وريادة الأعمال"),
+    summary: lt("Helps students and staff test an idea, build a first version and find mentors.", "تساعد الطلاب والعاملين على اختبار أفكارهم وبناء نموذج أولي والوصول إلى موجهين."),
+    overview: lt(
+      "The unit gives promising ideas a place to grow. Teams learn to describe the problem they want to solve, build and test a first version, and present it to people who can give useful advice. Hackathons and competitions are the usual starting point; mentoring sessions follow for teams that want to continue.",
+      "تمنح الوحدة الأفكار الواعدة مساحة للنمو، حيث تتعلم الفرق صياغة المشكلة التي تريد حلها، وبناء نموذج أولي واختباره، وعرضه على من يستطيع تقديم نصيحة مفيدة. وتبدأ الرحلة عادة بهاكاثون أو مسابقة، ثم تليها جلسات توجيه للفرق الراغبة في الاستمرار."),
+    vision: lt("A faculty where ideas become working products.", "كلية تتحول فيها الأفكار إلى منتجات فعلية."),
+    mission: lt("Encourage initiative and give teams the skills and contacts to carry it through.", "تشجيع المبادرة وتزويد الفرق بالمهارات والعلاقات اللازمة لاستكمالها."),
+    goals: [
+      lt("Spread a culture of innovation among students", "نشر ثقافة الابتكار بين الطلاب"),
+      lt("Support teams from idea to first version", "دعم الفرق من الفكرة إلى النموذج الأولي"),
+      lt("Bring mentors from industry closer to students", "تقريب الموجهين من قطاع الصناعة إلى الطلاب"),
+    ],
+    services: [
+      lt("Hackathons and competitions", "هاكاثونات ومسابقات"),
+      lt("Mentoring sessions", "جلسات توجيه"),
+      lt("Workshops on business models and product design", "ورش عن نماذج الأعمال وتصميم المنتجات"),
+      lt("Guidance on protecting intellectual property", "إرشادات عن حماية الملكية الفكرية"),
+    ],
+    audience: [STUDENTS, STAFF, GRADUATES], headId: "stf-06", memberIds: ["stf-04", "stf-08"],
+    link: ["/student-activities", lt("Student activities", "الأنشطة الطلابية")],
+    tools: ["/portal/research/projects"], image: IMG("activities/activity-hackathon"),
+    gallery: ["activities/activity-hackathon", "activities/activity-competition"],
+  },
+  {
+    id: "unit-training", slug: "computing-training-and-consultancy-centre", kind: "centre", group: "community",
+    name: lt("Computing Training & Consultancy Centre", "مركز التدريب والاستشارات الحاسوبية"),
+    summary: lt("Offers short courses and technical advice to organisations and the local community.", "يقدم دورات قصيرة ومشورة تقنية للمؤسسات والمجتمع المحلي."),
+    overview: lt(
+      "The centre opens the faculty's expertise to people outside it. It runs short practical courses, helps organisations study their technical needs, and brings together the right specialists from the departments for each request.",
+      "يتيح المركز خبرات الكلية لمن هم خارجها، فيقدم دورات عملية قصيرة، ويساعد المؤسسات على دراسة احتياجاتها التقنية، ويجمع لكل طلب المتخصصين المناسبين من الأقسام."),
+    vision: lt("A trusted source of computing advice for the region.", "مصدر موثوق للمشورة الحاسوبية في المنطقة."),
+    mission: lt("Put academic knowledge at the service of organisations and individuals.", "توظيف المعرفة الأكاديمية في خدمة المؤسسات والأفراد."),
+    goals: [
+      lt("Offer training that follows the needs of the labour market", "تقديم تدريب يواكب احتياجات سوق العمل"),
+      lt("Support small organisations in going digital", "دعم المؤسسات الصغيرة في التحول الرقمي"),
+      lt("Involve students in supervised practical work", "إشراك الطلاب في أعمال تطبيقية تحت إشراف"),
+    ],
+    services: [
+      lt("Short courses and workshops", "دورات قصيرة وورش عمل"),
+      lt("Studies of technical requirements", "دراسة المتطلبات التقنية"),
+      lt("Reviews of systems and data practices", "مراجعة الأنظمة وأساليب إدارة البيانات"),
+      lt("Tailored training for organisations", "تدريب مصمم حسب احتياج المؤسسات"),
+    ],
+    audience: [EMPLOYERS, GRADUATES, lt("Local community", "المجتمع المحلي")], headId: "stf-01", memberIds: ["stf-09", "stf-14"],
+    link: ["/partnerships", lt("Partnerships", "الشراكات")],
+    tools: [], image: IMG("partnerships/partnerships-hero"),
+  },
+  {
+    id: "unit-it", slug: "information-technology-unit", kind: "unit", group: "operations",
+    name: lt("Information Technology & Digital Services Unit", "وحدة تكنولوجيا المعلومات والخدمات الرقمية"),
+    summary: lt("Runs the faculty's networks, accounts and digital services, and answers support requests.", "تدير شبكات الكلية وحساباتها وخدماتها الرقمية، وتستجيب لطلبات الدعم."),
+    overview: lt(
+      "The unit keeps the faculty's digital services available and secure. It looks after networks and classroom equipment, supports the laboratories, helps users with their accounts and advises on the safe use of data.",
+      "تحافظ الوحدة على إتاحة الخدمات الرقمية بالكلية وأمانها، فتتولى الشبكات وتجهيزات القاعات، وتدعم المعامل، وتساعد المستخدمين في حساباتهم، وتقدم المشورة في الاستخدام الآمن للبيانات."),
+    vision: lt("Digital services that simply work.", "خدمات رقمية تعمل دون عناء."),
+    mission: lt("Provide reliable technology and friendly support for teaching, research and administration.", "توفير تقنية موثوقة ودعم ودود للتدريس والبحث والإدارة."),
+    goals: [
+      lt("High availability of networks and services", "إتاحة عالية للشبكات والخدمات"),
+      lt("Quick response to support requests", "استجابة سريعة لطلبات الدعم"),
+      lt("Awareness of information security", "التوعية بأمن المعلومات"),
+    ],
+    services: [
+      lt("Accounts and access support", "دعم الحسابات والوصول إلى الخدمات"),
+      lt("Maintenance of networks and classroom equipment", "صيانة الشبكات وتجهيزات القاعات"),
+      lt("Technical support for laboratories", "الدعم الفني للمعامل"),
+      lt("Security advice and awareness sessions", "إرشادات أمنية وجلسات توعية"),
+    ],
+    audience: [STUDENTS, STAFF, EMPLOYEES], headId: "stf-11", memberIds: ["stf-12", "stf-04"],
+    link: ["/academic/laboratories", lt("Laboratories", "المعامل")],
+    tools: ["/portal/labs/directory", "/portal/forms/submit", "/portal/forms/requests"], image: IMG("labs/lab-networks"),
+  },
+  {
+    id: "unit-safety", slug: "safety-and-crisis-management-unit", kind: "unit", group: "operations",
+    name: lt("Safety & Crisis Management Unit", "وحدة السلامة وإدارة الأزمات"),
+    summary: lt("Prepares the faculty to prevent accidents and to act calmly in an emergency.", "تهيئ الكلية للوقاية من الحوادث والتصرف بهدوء في حالات الطوارئ."),
+    overview: lt(
+      "The unit studies possible risks in buildings and laboratories, prepares response plans and trains people to use them. After every drill or incident it records what was learned and updates the plans.",
+      "تدرس الوحدة المخاطر المحتملة في المباني والمعامل، وتعد خطط الاستجابة لها، وتدرب العاملين والطلاب على تنفيذها. وبعد كل تدريب أو حادث تسجل الدروس المستفادة وتحدّث الخطط."),
+    vision: lt("A safe place to study and work.", "بيئة آمنة للدراسة والعمل."),
+    mission: lt("Reduce risks and make sure everyone knows what to do in an emergency.", "الحد من المخاطر والتأكد من معرفة الجميع بكيفية التصرف في الطوارئ."),
+    goals: [
+      lt("Assess risks in buildings and laboratories regularly", "تقييم المخاطر في المباني والمعامل دورياً"),
+      lt("Keep emergency plans up to date", "تحديث خطط الطوارئ باستمرار"),
+      lt("Train students and staff", "تدريب الطلاب والعاملين"),
+    ],
+    services: [
+      lt("Safety rules for laboratories", "قواعد السلامة في المعامل"),
+      lt("Evacuation plans and drills", "خطط الإخلاء والتدريب عليها"),
+      lt("First-aid and fire-safety awareness", "التوعية بالإسعافات الأولية والسلامة من الحريق"),
+    ],
+    audience: [STUDENTS, STAFF, EMPLOYEES], headId: "stf-14", memberIds: ["stf-12", "stf-16"],
+    tools: ["/portal/forms/submit"], image: IMG("labs/lab-systems"),
+  },
+];
+
+/** News, events and documents shown on a unit's page (record id → unit id). */
+const UNIT_OF: Record<string, string> = {
+  "n-hackathon": "unit-innovation", "n-security-week": "unit-it", "n-industry-day": "unit-careers", "n-orientation": "unit-advising", "n-quality-workshop": "unit-quality",
+  "ev-hackathon": "unit-innovation", "ev-security-week": "unit-it", "ev-industry-day": "unit-careers", "ev-orientation": "unit-advising", "ev-capstone-expo": "unit-projects",
+  "doc-quality-policy": "unit-quality", "doc-self-study": "unit-quality",
+};
+const withUnit = (list: Item[]): Item[] => list.map((x) => (UNIT_OF[String(x.id)] ? { ...x, unitId: UNIT_OF[String(x.id)] } : x));
+
+function units(): Item[] {
+  return UNITS.map(({ link, gallery, ...u }, i) => ({
+    ...u, location: null, hours: null, email: null, phone: null, website: null,
+    link: link?.[0] ?? null, linkLabel: link?.[1] ?? null,
+    media: (gallery ?? []).map((p, j) => img(`${u.id}-m${j + 1}`, IMG(p), lt(`${u.name.en} — illustration ${j + 1}`, `${u.name.ar} — رسم توضيحي ${j + 1}`))),
+    order: i + 1, ...PUBLISHED,
+  }));
+}
+
 /** All illustrative collections for the demo store (replace sample keys). */
 export function buildIllustrativeCollections(): Record<string, Item[]> {
   return {
@@ -675,10 +974,11 @@ export function buildIllustrativeCollections(): Record<string, Item[]> {
     publications: publications(),
     partnership_categories: partnershipCategories(),
     partnerships: partnerships(),
-    academic_documents: academicDocuments(),
+    academic_documents: withUnit(academicDocuments()),
+    units: units(),
     blog_categories: blogCategories(),
-    news: news(),
-    events: events(),
+    news: withUnit(news()),
+    events: withUnit(events()),
     announcements: announcements(),
     student_activities: studentActivities(),
     pages: pages(),

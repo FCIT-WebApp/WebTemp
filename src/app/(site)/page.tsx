@@ -61,7 +61,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const myProfile = viewer ? staff.find((s) => s.profileId === viewer.id) : null;
   const myDept = viewer?.departmentId ? deps.find((d) => sameDept(d.id, viewer.departmentId)) : null;
   const records = async (key: string) => (await import("@/server/actions/records")).listRecords(key).then((r) => (r.ok ? r.items ?? [] : [])).catch(() => []);
-  const approvalKeys = ["news", "events", "pages", "academic_documents", "partnerships", "student_activities", "labs", "departments", "staff_members"];
+  const approvalKeys = ["news", "events", "pages", "academic_documents", "partnerships", "student_activities", "labs", "departments", "staff_members", "units"];
   const pendingApprovals = viewer ? (await Promise.all(approvalKeys.filter((k) => viewerCan(viewer, k === "labs" ? "labs" : k, "approve")).map(async (k) => (await records(k)).filter((r) => r.status === "under_review").length))).reduce((a, b) => a + b, 0) : 0;
   const myEvidence = viewer && viewerCan(viewer, "evidence", "view") ? (await records("evidence")).filter((e) => e.responsibleId === viewer.id || e.reviewerId === viewer.id) : [];
   const myTasks = viewer && canOpen(viewer.permissions, viewer.role, "dashboard", "") ? (await records("tasks")).filter((x) => x.assigneeId === viewer.id && x.status !== "done") : [];

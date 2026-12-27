@@ -30,6 +30,7 @@ const TITLES: Record<string, LText> = {
   social_links: { en: "Social media links", ar: "روابط التواصل الاجتماعي" }, pages: { en: "Website pages", ar: "صفحات الموقع" },
   programs: { en: "Academic programmes", ar: "البرامج الأكاديمية" }, hero_slides: { en: "Homepage hero", ar: "واجهة الصفحة الرئيسية" },
   announcements: { en: "Announcements", ar: "الإعلانات" }, contact_messages: { en: "Contact messages", ar: "رسائل التواصل" },
+  units: { en: "Units & centres", ar: "الوحدات والمراكز" },
 };
 
 export type ContextAction = {

@@ -188,3 +188,47 @@ test("Department head's proposed change to a published page waits for the dean",
   await page.goto("/academic/departments/computer-science");
   await expect(page.locator("main")).toContainText(summary);
 });
+
+test("Units & centres: the editor drafts a unit in place, the dean publishes it, each role sees its own tools", async ({ page, browser }) => {
+  const name = `Robotics Centre ${Date.now()}`;
+  const url = `/units-and-centres/${name.toLowerCase().replaceAll(" ", "-")}`;
+  await previewAs(page, "demo-editor", "/units-and-centres");
+  await page.locator('[data-context-action="add:units"]').click();
+  await fillLang(page, "Official name", name, "مركز الروبوتات التجريبي");
+  await fillLang(page, "Short summary (shown in the directory)", "A unit created by the test.", "وحدة أنشأها الاختبار.");
+  await page.getByRole("combobox").filter({ hasText: "Select…" }).first().click();
+  await page.getByRole("option", { name: "Innovation & community" }).click();
+  await page.getByRole("button", { name: "Save record" }).click();
+  const row = page.getByRole("dialog").getByRole("row", { name: new RegExp(name) });
+  await expect(row).toContainText("Draft");
+  await row.getByRole("button", { name: "Row actions" }).click();
+  await page.getByRole("menuitem", { name: "Submit for review" }).click();
+  await expect(row).toContainText(/Under review/i);
+  await closePanel(page);
+  await signOut(page);
+
+  const visitor = await browser.newPage();
+  expect((await visitor.goto(url))?.status(), "not public before approval").toBe(404);
+  expect((await visitor.goto(`${url}?preview=1`))?.status(), "visitors cannot preview").toBe(404);
+
+  await previewAs(page, "demo-dean", `${url}?preview=1`);
+  await expect(page.locator("main")).toContainText("Preview: Under review");
+  await page.goto("/portal/college/cms?section=units");
+  const adminRow = page.getByRole("row", { name: new RegExp(name) });
+  await adminRow.getByRole("button", { name: "Row actions" }).click();
+  await page.getByRole("menuitem", { name: "Approve & publish" }).click();
+  await expect(adminRow).toContainText("Published");
+  expect((await visitor.goto(url))?.status()).toBe(200);
+  await expect(visitor.locator("h1")).toHaveText(name);
+  await visitor.goto("/units-and-centres?group=community");
+  await expect(visitor.locator("[data-units]")).toContainText(name);
+  await visitor.close();
+  await signOut(page);
+
+  // A student sees the advising unit's services for students, and no management actions.
+  await previewAs(page, "demo-student", "/units-and-centres/academic-advising-and-student-support-unit");
+  await expect(page.locator("[data-for-you]")).toContainText("Submit a request");
+  await expect(page.locator("[data-manage-bar]")).toHaveCount(0);
+  await page.goto("/units-and-centres/quality-assurance-unit");
+  await expect(page.locator("main")).not.toContainText("Evidence management");
+});

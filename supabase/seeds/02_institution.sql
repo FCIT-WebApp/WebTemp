@@ -66,16 +66,17 @@ insert into public.cms_navigation_items (id, menu, parent_id, label_en, label_ar
   ('nav-leadership', 'header', null, 'Faculty Council & Leadership', 'مجلس الكلية والقيادات', '/leadership', false, 4),
   ('nav-academic', 'header', null, 'Academic', 'الشؤون الأكاديمية', '/academic', false, 5),
   ('nav-research', 'header', null, 'Research', 'البحث العلمي', '/research', false, 6),
-  ('nav-partnerships', 'header', null, 'Partnerships', 'الشراكات', '/partnerships', false, 7),
-  ('nav-news', 'header', null, 'News & Events', 'الأخبار والفعاليات', '/news', false, 8),
-  ('nav-activities', 'header', null, 'Student Activities', 'الأنشطة الطلابية', '/student-activities', false, 9),
-  ('nav-quality', 'header', null, 'Quality Assurance', 'ضمان الجودة', '/quality-assurance', false, 10),
+  ('nav-units', 'header', null, 'Units & Centres', 'الوحدات والمراكز', '/units-and-centres', false, 7),
+  ('nav-partnerships', 'header', null, 'Partnerships', 'الشراكات', '/partnerships', false, 8),
+  ('nav-news', 'header', null, 'News & Events', 'الأخبار والفعاليات', '/news', false, 9),
+  ('nav-activities', 'header', null, 'Student Activities', 'الأنشطة الطلابية', '/student-activities', false, 10),
   ('nav-contact', 'header', null, 'Contact', 'اتصل بنا', '/contact', false, 11),
   ('ql-iu', 'quick_links', null, 'Innovation University', 'جامعة الإبتكار', 'https://iu.edu.eg/', true, 1),
   ('ql-programs', 'quick_links', null, 'Academic programmes', 'البرامج الأكاديمية', '/academic/programmes', false, 2),
   ('ql-regulations', 'quick_links', null, 'Academic regulations', 'اللائحة الأكاديمية', '/academic/regulations', false, 3),
-  ('ql-login', 'quick_links', null, 'Sign in', 'تسجيل الدخول', '/login', false, 4),
-  ('ql-contact', 'quick_links', null, 'Contact the Faculty', 'تواصل مع الكلية', '/contact', false, 5)
+  ('ql-quality', 'quick_links', null, 'Quality assurance', 'ضمان الجودة', '/quality-assurance', false, 4),
+  ('ql-login', 'quick_links', null, 'Sign in', 'تسجيل الدخول', '/login', false, 5),
+  ('ql-contact', 'quick_links', null, 'Contact the Faculty', 'تواصل مع الكلية', '/contact', false, 6)
 on conflict (id) do nothing;
 
 insert into public.cms_navigation_items (id, menu, parent_id, label_en, label_ar, href, is_external, sort_order) values
@@ -85,6 +86,11 @@ insert into public.cms_navigation_items (id, menu, parent_id, label_en, label_ar
   ('nav-ac-labs', 'header', 'nav-academic', 'Laboratories', 'المعامل', '/academic/laboratories', false, 4),
   ('nav-ac-plans', 'header', 'nav-academic', 'Study Plans', 'الخطط الدراسية', '/academic/study-plans', false, 5),
   ('nav-ac-regulations', 'header', 'nav-academic', 'Academic Regulations — Download', 'اللائحة الأكاديمية — تحميل', '/academic/regulations', false, 6),
+  ('nav-un-quality', 'header', 'nav-units', 'Quality & planning', 'الجودة والتخطيط', '/units-and-centres?group=quality', false, 1),
+  ('nav-un-students', 'header', 'nav-units', 'Students & graduates', 'الطلاب والخريجون', '/units-and-centres?group=students', false, 2),
+  ('nav-un-community', 'header', 'nav-units', 'Innovation & community', 'الابتكار وخدمة المجتمع', '/units-and-centres?group=community', false, 3),
+  ('nav-un-operations', 'header', 'nav-units', 'Technology & safety', 'التقنية والسلامة', '/units-and-centres?group=operations', false, 4),
+  ('nav-quality', 'header', 'nav-units', 'Quality Assurance', 'ضمان الجودة', '/quality-assurance', false, 5),
   ('nav-ne-news', 'header', 'nav-news', 'News', 'الأخبار', '/news', false, 1),
   ('nav-ne-events', 'header', 'nav-news', 'Events', 'الفعاليات', '/events', false, 2)
 on conflict (id) do nothing;

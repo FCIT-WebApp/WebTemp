@@ -190,7 +190,7 @@ export function canManageSecurity(role: RoleKey | null | undefined): boolean {
 const CONTENT_ENTITIES = new Set([
   "news", "events", "announcements", "gallery", "videos", "partnerships", "partnership_categories",
   "student_life", "testimonials", "org_charts", "blog_categories", "about_sections", "about_videos",
-  "social_links", "hero_slides", "pages", "research_highlights", "dean_message",
+  "social_links", "hero_slides", "pages", "research_highlights", "dean_message", "units",
 ]);
 
 export function isContentEntity(entity: string): boolean {

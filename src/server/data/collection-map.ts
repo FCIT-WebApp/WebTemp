@@ -490,6 +490,22 @@ export const COLLECTION_SPECS: Record<string, CollectionSpec> = {
     },
     order: [{ col: "sort_order", ascending: true }],
   },
+  // Faculty units and centres. `module` drives the permission checks; news,
+  // events and documents point back to a unit through their `unitId`.
+  units: {
+    kind: "table", table: "faculty_units", module: "units", workflow: true, softDelete: true, slugFrom: "name",
+    fields: {
+      ...WORKFLOW_FIELDS,
+      slug: f("slug"), kind: f("kind"), group: f("unit_group"), name: f("name", "ltext"), summary: f("summary", "ltext"),
+      overview: f("overview", "ltext"), vision: f("vision", "ltext"), mission: f("mission", "ltext"),
+      goals: f("goals", "json"), services: f("services", "json"), audience: f("audience", "json"),
+      headId: f("head_profile_id"), memberIds: f("member_profile_ids", "json"), location: f("location", "ltext"), hours: f("hours", "ltext"),
+      email: f("email"), phone: f("phone"), website: f("website_url"), link: f("related_href"), linkLabel: f("related_label", "ltext"),
+      tools: f("tools", "json"), image: f("image_url"), media: f("media", "json"),
+      illustrative: f("is_illustrative", "bool"), order: f("sort_order", "number"),
+    },
+    order: [{ col: "sort_order", ascending: true }],
+  },
   academic_documents: {
     kind: "table", table: "academic_documents", module: "academic_documents", workflow: true, softDelete: true, slugFrom: "title",
     departmentField: "departmentId",

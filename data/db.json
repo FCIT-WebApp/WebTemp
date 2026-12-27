@@ -86,7 +86,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-innovation"
       },
       {
         "archived": false,
@@ -255,7 +256,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-it"
       },
       {
         "archived": false,
@@ -411,7 +413,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-careers"
       },
       {
         "archived": false,
@@ -552,7 +555,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-advising"
       },
       {
         "archived": false,
@@ -622,7 +626,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-quality"
       }
     ],
     "events": [
@@ -734,7 +739,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-innovation"
       },
       {
         "archived": false,
@@ -830,7 +836,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-it"
       },
       {
         "archived": false,
@@ -926,7 +933,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-careers"
       },
       {
         "archived": false,
@@ -1022,7 +1030,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-advising"
       },
       {
         "archived": false,
@@ -1310,7 +1319,8 @@
           }
         ],
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-projects"
       }
     ],
     "announcements": [
@@ -12284,6 +12294,1093 @@
         "status": "active"
       }
     ],
+    "units": [
+      {
+        "archived": false,
+        "id": "unit-quality",
+        "slug": "quality-assurance-unit",
+        "kind": "unit",
+        "group": "quality",
+        "name": {
+          "en": "Quality Assurance Unit",
+          "ar": "وحدة ضمان الجودة"
+        },
+        "summary": {
+          "en": "Supports departments in documenting, reviewing and improving their programmes and courses.",
+          "ar": "تساند الأقسام في توثيق برامجها ومقرراتها ومراجعتها وتحسينها."
+        },
+        "overview": {
+          "en": "The unit is the faculty's reference point for quality work. It helps each department describe its programmes and courses clearly, collect evidence as the year goes on, and turn review findings into practical improvements.\n\nIt works with the faculty's committees rather than in place of them: departments own their evidence, and the unit provides the templates, training and follow-up.",
+          "ar": "الوحدة هي المرجع في أعمال الجودة بالكلية، فهي تساعد كل قسم على توصيف برامجه ومقرراته بوضوح، وجمع الأدلة على مدار العام، وتحويل نتائج المراجعة إلى تحسينات عملية.\n\nوتعمل الوحدة مع لجان الكلية ولا تحل محلها: فالأدلة مسؤولية الأقسام، بينما توفر الوحدة النماذج والتدريب والمتابعة."
+        },
+        "vision": {
+          "en": "Quality as a daily habit in teaching, research and services.",
+          "ar": "أن تكون الجودة ممارسة يومية في التدريس والبحث والخدمات."
+        },
+        "mission": {
+          "en": "Give every department simple tools and timely support to assess its work and improve it.",
+          "ar": "تزويد كل قسم بأدوات سهلة ودعم في الوقت المناسب لتقييم عمله وتحسينه."
+        },
+        "goals": [
+          {
+            "en": "Keep programme and course specifications complete and up to date",
+            "ar": "استكمال توصيف البرامج والمقررات وتحديثه بانتظام"
+          },
+          {
+            "en": "Build a culture of self-assessment in all departments",
+            "ar": "ترسيخ ثقافة التقييم الذاتي في جميع الأقسام"
+          },
+          {
+            "en": "Follow improvement plans until they are completed",
+            "ar": "متابعة خطط التحسين حتى اكتمالها"
+          }
+        ],
+        "services": [
+          {
+            "en": "Templates and guidance for programme and course files",
+            "ar": "نماذج وإرشادات لملفات البرامج والمقررات"
+          },
+          {
+            "en": "Internal review of documents before submission",
+            "ar": "مراجعة داخلية للوثائق قبل تقديمها"
+          },
+          {
+            "en": "Workshops on preparing evidence",
+            "ar": "ورش عمل عن إعداد الأدلة"
+          },
+          {
+            "en": "Follow-up of improvement plans",
+            "ar": "متابعة خطط التحسين"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Teaching assistants",
+            "ar": "الهيئة المعاونة"
+          },
+          {
+            "en": "Administrative staff",
+            "ar": "العاملون بالكلية"
+          }
+        ],
+        "headId": "stf-09",
+        "memberIds": [
+          "stf-06",
+          "stf-10"
+        ],
+        "tools": [
+          "/portal/quality/dashboard",
+          "/portal/quality/standards",
+          "/portal/quality/review",
+          "/portal/quality/committees",
+          "/portal/quality/improvement"
+        ],
+        "image": "/illustrations/quality/quality-hero.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/quality-assurance",
+        "linkLabel": {
+          "en": "Quality assurance & accreditation",
+          "ar": "ضمان الجودة والاعتماد"
+        },
+        "media": [],
+        "order": 1,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-strategic",
+        "slug": "strategic-planning-unit",
+        "kind": "unit",
+        "group": "quality",
+        "name": {
+          "en": "Strategic Planning Unit",
+          "ar": "وحدة التخطيط الاستراتيجي"
+        },
+        "summary": {
+          "en": "Turns the faculty's strategic objectives into yearly plans with clear indicators.",
+          "ar": "تحوّل الأهداف الاستراتيجية للكلية إلى خطط سنوية بمؤشرات واضحة."
+        },
+        "overview": {
+          "en": "The unit coordinates how the strategic plan is prepared, carried out and reviewed. It brings departments and services together to agree on yearly priorities, assigns each initiative to an owner, and reports progress in a form that decision makers can use.",
+          "ar": "تنسق الوحدة إعداد الخطة الاستراتيجية وتنفيذها ومراجعتها، فتجمع الأقسام والإدارات للاتفاق على أولويات كل عام، وتحدد مسؤولاً عن كل مبادرة، وتعرض مدى التقدم بصورة تساعد متخذي القرار."
+        },
+        "vision": {
+          "en": "Decisions guided by a shared plan and reliable data.",
+          "ar": "قرارات تستند إلى خطة مشتركة وبيانات موثوقة."
+        },
+        "mission": {
+          "en": "Help the faculty choose its priorities, plan for them and learn from the results.",
+          "ar": "مساعدة الكلية على تحديد أولوياتها والتخطيط لها والتعلم من نتائجها."
+        },
+        "goals": [
+          {
+            "en": "Link department plans to the faculty's strategic objectives",
+            "ar": "ربط خطط الأقسام بالأهداف الاستراتيجية للكلية"
+          },
+          {
+            "en": "Define measurable indicators for every initiative",
+            "ar": "تحديد مؤشرات قابلة للقياس لكل مبادرة"
+          },
+          {
+            "en": "Review progress regularly and adjust plans",
+            "ar": "مراجعة التقدم دورياً وتعديل الخطط عند الحاجة"
+          }
+        ],
+        "services": [
+          {
+            "en": "Planning sessions with departments",
+            "ar": "جلسات تخطيط مع الأقسام"
+          },
+          {
+            "en": "Analysis of strengths, weaknesses, opportunities and risks",
+            "ar": "تحليل نقاط القوة والضعف والفرص والمخاطر"
+          },
+          {
+            "en": "Progress reports on indicators",
+            "ar": "تقارير متابعة المؤشرات"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Administrative staff",
+            "ar": "العاملون بالكلية"
+          }
+        ],
+        "headId": "stf-13",
+        "memberIds": [
+          "stf-01",
+          "stf-05"
+        ],
+        "tools": [
+          "/portal/quality/strategic",
+          "/portal/quality/kpis"
+        ],
+        "image": "/illustrations/academic/academic-hero.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/faculty-identity",
+        "linkLabel": {
+          "en": "Vision, mission and strategic objectives",
+          "ar": "الرؤية والرسالة والأهداف الاستراتيجية"
+        },
+        "media": [],
+        "order": 2,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-measurement",
+        "slug": "measurement-and-evaluation-unit",
+        "kind": "unit",
+        "group": "quality",
+        "name": {
+          "en": "Measurement & Evaluation Unit",
+          "ar": "وحدة القياس والتقويم"
+        },
+        "summary": {
+          "en": "Advises on fair assessment and analyses exam results and survey feedback.",
+          "ar": "تقدم المشورة في بناء تقييم عادل، وتحلل نتائج الامتحانات وآراء الاستبيانات."
+        },
+        "overview": {
+          "en": "The unit helps faculty members design assessments that measure the intended learning outcomes. After each examination period it studies the results, and it runs the surveys through which students and staff share their views.",
+          "ar": "تساعد الوحدة أعضاء هيئة التدريس على تصميم تقييمات تقيس مخرجات التعلم المستهدفة، وتدرس النتائج بعد كل فترة امتحانات، وتدير الاستبيانات التي يعبر من خلالها الطلاب والعاملون عن آرائهم."
+        },
+        "vision": {
+          "en": "Assessment that is fair, clear and useful for learning.",
+          "ar": "تقييم عادل وواضح يفيد عملية التعلم."
+        },
+        "mission": {
+          "en": "Improve how learning is measured, and make sure the results lead to better teaching.",
+          "ar": "تطوير أساليب قياس التعلم والاستفادة من نتائجها في تحسين التدريس."
+        },
+        "goals": [
+          {
+            "en": "Align examinations with learning outcomes",
+            "ar": "مواءمة الامتحانات مع مخرجات التعلم"
+          },
+          {
+            "en": "Help develop question banks",
+            "ar": "المساعدة في إعداد بنوك الأسئلة"
+          },
+          {
+            "en": "Report survey results to departments in good time",
+            "ar": "إبلاغ الأقسام بنتائج الاستبيانات في الوقت المناسب"
+          }
+        ],
+        "services": [
+          {
+            "en": "Review of examination papers against a checklist",
+            "ar": "مراجعة الأوراق الامتحانية وفق قائمة معايير"
+          },
+          {
+            "en": "Statistical analysis of results",
+            "ar": "التحليل الإحصائي للنتائج"
+          },
+          {
+            "en": "Course and service surveys",
+            "ar": "استبيانات المقررات والخدمات"
+          },
+          {
+            "en": "Training on writing questions and rubrics",
+            "ar": "التدريب على كتابة الأسئلة ومعايير التصحيح"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Teaching assistants",
+            "ar": "الهيئة المعاونة"
+          },
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          }
+        ],
+        "headId": "stf-10",
+        "memberIds": [
+          "stf-02",
+          "stf-11"
+        ],
+        "tools": [
+          "/portal/surveys/my",
+          "/portal/surveys/library"
+        ],
+        "image": "/illustrations/labs/lab-data.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": null,
+        "linkLabel": null,
+        "media": [],
+        "order": 3,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-advising",
+        "slug": "academic-advising-and-student-support-unit",
+        "kind": "unit",
+        "group": "students",
+        "name": {
+          "en": "Academic Advising & Student Support Unit",
+          "ar": "وحدة الإرشاد الأكاديمي ودعم الطلاب"
+        },
+        "summary": {
+          "en": "Helps students plan their studies, choose courses and find support when they need it.",
+          "ar": "تساعد الطلاب على تخطيط دراستهم واختيار مقرراتهم والحصول على الدعم عند الحاجة."
+        },
+        "overview": {
+          "en": "Every student has an academic adviser; the unit makes sure that this relationship works. It prepares advisers, follows students who need extra help, and explains the academic regulations in plain language.\n\nStudents can also turn to the unit when personal circumstances affect their studies. Conversations are treated with respect for privacy.",
+          "ar": "لكل طالب مرشد أكاديمي، والوحدة هي التي تتابع نجاح هذه العلاقة: فهي تهيئ المرشدين، وتتابع الطلاب الذين يحتاجون إلى مساعدة إضافية، وتشرح اللائحة الأكاديمية بلغة بسيطة.\n\nويمكن للطلاب اللجوء إلى الوحدة أيضاً عندما تؤثر ظروفهم الشخصية في دراستهم، مع احترام خصوصيتهم."
+        },
+        "vision": {
+          "en": "No student faces a study problem alone.",
+          "ar": "ألا يواجه أي طالب صعوبة دراسية بمفرده."
+        },
+        "mission": {
+          "en": "Offer timely advice that helps each student progress with confidence.",
+          "ar": "تقديم مشورة في وقتها تساعد كل طالب على التقدم بثقة."
+        },
+        "goals": [
+          {
+            "en": "Regular contact between students and their advisers",
+            "ar": "تواصل منتظم بين الطلاب ومرشديهم"
+          },
+          {
+            "en": "Early support for students at risk of falling behind",
+            "ar": "دعم مبكر للطلاب المعرضين للتعثر"
+          },
+          {
+            "en": "Clear information about regulations and study plans",
+            "ar": "معلومات واضحة عن اللائحة والخطط الدراسية"
+          }
+        ],
+        "services": [
+          {
+            "en": "Advice on course registration",
+            "ar": "المشورة عند تسجيل المقررات"
+          },
+          {
+            "en": "Help in choosing a specialisation",
+            "ar": "المساعدة في اختيار التخصص"
+          },
+          {
+            "en": "Follow-up plans for students who need support",
+            "ar": "خطط متابعة للطلاب المحتاجين إلى دعم"
+          },
+          {
+            "en": "Welcome programme for new students",
+            "ar": "برنامج استقبال الطلاب الجدد"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          }
+        ],
+        "headId": "stf-07",
+        "memberIds": [
+          "stf-04",
+          "stf-12",
+          "stf-16"
+        ],
+        "tools": [
+          "/portal/dashboard/student",
+          "/portal/students/advising",
+          "/portal/forms/submit",
+          "/portal/forms/requests"
+        ],
+        "image": "/illustrations/events/event-4.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/academic/regulations",
+        "linkLabel": {
+          "en": "Academic regulations",
+          "ar": "اللائحة الأكاديمية"
+        },
+        "media": [],
+        "order": 4,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-careers",
+        "slug": "field-training-and-career-guidance-unit",
+        "kind": "unit",
+        "group": "students",
+        "name": {
+          "en": "Field Training & Career Guidance Unit",
+          "ar": "وحدة التدريب الميداني والتوجيه المهني"
+        },
+        "summary": {
+          "en": "Connects students with training places and prepares them for their first job.",
+          "ar": "تصل الطلاب بفرص التدريب وتؤهلهم لأول وظيفة."
+        },
+        "overview": {
+          "en": "The unit organises field training from the first announcement to the final report. It agrees training plans with host organisations, supervises students together with their departments, and collects feedback from both sides.\n\nDuring the year it also offers practical sessions on writing a CV, preparing for interviews and presenting project work.",
+          "ar": "تنظم الوحدة التدريب الميداني من الإعلان عنه حتى التقرير النهائي، فتتفق على خطط التدريب مع الجهات المستضيفة، وتشرف على الطلاب بالتعاون مع أقسامهم، وتجمع الملاحظات من الطرفين.\n\nكما تقدم خلال العام جلسات عملية عن كتابة السيرة الذاتية والاستعداد للمقابلات وعرض المشروعات."
+        },
+        "vision": {
+          "en": "Graduates who are ready for work before they graduate.",
+          "ar": "طلاب جاهزون لسوق العمل قبل تخرجهم."
+        },
+        "mission": {
+          "en": "Link what students learn in class to real professional experience.",
+          "ar": "ربط ما يتعلمه الطلاب في قاعات الدراسة بخبرة مهنية حقيقية."
+        },
+        "goals": [
+          {
+            "en": "Offer suitable training places in every specialisation",
+            "ar": "توفير فرص تدريب مناسبة في كل تخصص"
+          },
+          {
+            "en": "Assess training against clear outcomes",
+            "ar": "تقييم التدريب وفق مخرجات واضحة"
+          },
+          {
+            "en": "Develop job-search and communication skills",
+            "ar": "تنمية مهارات البحث عن عمل والتواصل"
+          }
+        ],
+        "services": [
+          {
+            "en": "Announcement of training opportunities",
+            "ar": "الإعلان عن فرص التدريب"
+          },
+          {
+            "en": "Supervision and assessment of field training",
+            "ar": "الإشراف على التدريب الميداني وتقييمه"
+          },
+          {
+            "en": "CV and interview preparation",
+            "ar": "إعداد السيرة الذاتية والاستعداد للمقابلات"
+          },
+          {
+            "en": "Meetings with employers",
+            "ar": "لقاءات مع جهات التوظيف"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          },
+          {
+            "en": "Graduates",
+            "ar": "الخريجون"
+          },
+          {
+            "en": "Employers and partners",
+            "ar": "جهات التوظيف والشركاء"
+          }
+        ],
+        "headId": "stf-03",
+        "memberIds": [
+          "stf-08",
+          "stf-12"
+        ],
+        "tools": [
+          "/portal/students/requests",
+          "/portal/forms/submit"
+        ],
+        "image": "/illustrations/events/event-5.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/partnerships",
+        "linkLabel": {
+          "en": "Partnerships",
+          "ar": "الشراكات"
+        },
+        "media": [],
+        "order": 5,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-alumni",
+        "slug": "alumni-office",
+        "kind": "office",
+        "group": "students",
+        "name": {
+          "en": "Alumni Office",
+          "ar": "مكتب شؤون الخريجين"
+        },
+        "summary": {
+          "en": "Keeps graduates in touch with the faculty and with one another.",
+          "ar": "يحافظ على تواصل الخريجين مع الكلية ومع بعضهم."
+        },
+        "overview": {
+          "en": "The office is the graduates' contact point after they leave. It keeps their contact details up to date with their consent, invites them to faculty events and asks for their opinion on how well their studies prepared them for work.",
+          "ar": "المكتب هو حلقة الوصل مع الخريجين بعد مغادرتهم الكلية، فهو يحدّث بيانات التواصل معهم بموافقتهم، ويدعوهم إلى فعاليات الكلية، ويستطلع آراءهم في مدى إعداد الدراسة لهم لسوق العمل."
+        },
+        "vision": {
+          "en": "An active community that lasts beyond graduation.",
+          "ar": "مجتمع خريجين نشط يستمر بعد التخرج."
+        },
+        "mission": {
+          "en": "Support graduates and bring their experience back to current students.",
+          "ar": "دعم الخريجين ونقل خبراتهم إلى الطلاب الحاليين."
+        },
+        "goals": [
+          {
+            "en": "Maintain contact with every graduating class",
+            "ar": "استمرار التواصل مع كل دفعة"
+          },
+          {
+            "en": "Use graduates' feedback to improve programmes",
+            "ar": "الاستفادة من آراء الخريجين في تطوير البرامج"
+          },
+          {
+            "en": "Encourage graduates to mentor students",
+            "ar": "تشجيع الخريجين على توجيه الطلاب"
+          }
+        ],
+        "services": [
+          {
+            "en": "Graduate surveys",
+            "ar": "استبيانات الخريجين"
+          },
+          {
+            "en": "Alumni meetings",
+            "ar": "لقاءات الخريجين"
+          },
+          {
+            "en": "Sharing job openings with graduates",
+            "ar": "إطلاع الخريجين على فرص العمل"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Graduates",
+            "ar": "الخريجون"
+          },
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          }
+        ],
+        "headId": "stf-15",
+        "memberIds": [
+          "stf-16"
+        ],
+        "tools": [
+          "/portal/surveys/my"
+        ],
+        "image": "/illustrations/news/news-7.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": null,
+        "linkLabel": null,
+        "media": [],
+        "order": 6,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-projects",
+        "slug": "graduation-projects-unit",
+        "kind": "unit",
+        "group": "community",
+        "name": {
+          "en": "Applied & Graduation Projects Unit",
+          "ar": "وحدة المشروعات التطبيقية ومشروعات التخرج"
+        },
+        "summary": {
+          "en": "Coordinates graduation projects from the first idea to the final presentation.",
+          "ar": "تنسق مشروعات التخرج من الفكرة الأولى حتى العرض النهائي."
+        },
+        "overview": {
+          "en": "The unit publishes the project calendar, collects ideas from departments and partners, and helps teams find a supervisor and the laboratory resources they need. It also organises the final presentations and keeps a record of completed projects so that new teams can build on earlier work.",
+          "ar": "تعلن الوحدة الجدول الزمني للمشروعات، وتجمع الأفكار من الأقسام والشركاء، وتساعد الفرق في الوصول إلى المشرف المناسب والموارد المعملية المطلوبة. كما تنظم العروض النهائية، وتحتفظ بسجل للمشروعات المكتملة لتبني عليها الفرق الجديدة."
+        },
+        "vision": {
+          "en": "Projects that solve problems people actually have.",
+          "ar": "مشروعات تحل مشكلات حقيقية."
+        },
+        "mission": {
+          "en": "Help student teams deliver well-planned, well-documented and useful projects.",
+          "ar": "مساعدة فرق الطلاب على إنجاز مشروعات مخططة وموثقة ومفيدة."
+        },
+        "goals": [
+          {
+            "en": "Fair and transparent project allocation",
+            "ar": "توزيع المشروعات بعدالة وشفافية"
+          },
+          {
+            "en": "More projects based on needs of the community and industry",
+            "ar": "زيادة المشروعات المبنية على احتياجات المجتمع والصناعة"
+          },
+          {
+            "en": "Consistent supervision and assessment",
+            "ar": "توحيد أسس الإشراف والتقييم"
+          }
+        ],
+        "services": [
+          {
+            "en": "Project calendar and guidelines",
+            "ar": "الجدول الزمني للمشروعات وإرشاداتها"
+          },
+          {
+            "en": "Registration of teams and supervisors",
+            "ar": "تسجيل الفرق والمشرفين"
+          },
+          {
+            "en": "Organisation of final presentations and exhibitions",
+            "ar": "تنظيم العروض النهائية والمعارض"
+          },
+          {
+            "en": "Archive of completed projects",
+            "ar": "أرشيف المشروعات المكتملة"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          },
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Employers and partners",
+            "ar": "جهات التوظيف والشركاء"
+          }
+        ],
+        "headId": "stf-02",
+        "memberIds": [
+          "stf-03",
+          "stf-08",
+          "stf-11"
+        ],
+        "tools": [
+          "/portal/research/projects",
+          "/portal/labs/directory"
+        ],
+        "image": "/illustrations/activities/activity-projects.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/academic/laboratories",
+        "linkLabel": {
+          "en": "Laboratories",
+          "ar": "المعامل"
+        },
+        "media": [
+          {
+            "id": "unit-projects-m1",
+            "type": "image",
+            "url": "/illustrations/activities/activity-projects.jpg",
+            "caption": {
+              "en": "Applied & Graduation Projects Unit — illustration 1",
+              "ar": "وحدة المشروعات التطبيقية ومشروعات التخرج — رسم توضيحي 1"
+            },
+            "alt": {
+              "en": "Applied & Graduation Projects Unit — illustration 1",
+              "ar": "وحدة المشروعات التطبيقية ومشروعات التخرج — رسم توضيحي 1"
+            }
+          },
+          {
+            "id": "unit-projects-m2",
+            "type": "image",
+            "url": "/illustrations/activities/activity-workshop.jpg",
+            "caption": {
+              "en": "Applied & Graduation Projects Unit — illustration 2",
+              "ar": "وحدة المشروعات التطبيقية ومشروعات التخرج — رسم توضيحي 2"
+            },
+            "alt": {
+              "en": "Applied & Graduation Projects Unit — illustration 2",
+              "ar": "وحدة المشروعات التطبيقية ومشروعات التخرج — رسم توضيحي 2"
+            }
+          }
+        ],
+        "order": 7,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-innovation",
+        "slug": "innovation-and-entrepreneurship-unit",
+        "kind": "unit",
+        "group": "community",
+        "name": {
+          "en": "Innovation & Entrepreneurship Unit",
+          "ar": "وحدة الابتكار وريادة الأعمال"
+        },
+        "summary": {
+          "en": "Helps students and staff test an idea, build a first version and find mentors.",
+          "ar": "تساعد الطلاب والعاملين على اختبار أفكارهم وبناء نموذج أولي والوصول إلى موجهين."
+        },
+        "overview": {
+          "en": "The unit gives promising ideas a place to grow. Teams learn to describe the problem they want to solve, build and test a first version, and present it to people who can give useful advice. Hackathons and competitions are the usual starting point; mentoring sessions follow for teams that want to continue.",
+          "ar": "تمنح الوحدة الأفكار الواعدة مساحة للنمو، حيث تتعلم الفرق صياغة المشكلة التي تريد حلها، وبناء نموذج أولي واختباره، وعرضه على من يستطيع تقديم نصيحة مفيدة. وتبدأ الرحلة عادة بهاكاثون أو مسابقة، ثم تليها جلسات توجيه للفرق الراغبة في الاستمرار."
+        },
+        "vision": {
+          "en": "A faculty where ideas become working products.",
+          "ar": "كلية تتحول فيها الأفكار إلى منتجات فعلية."
+        },
+        "mission": {
+          "en": "Encourage initiative and give teams the skills and contacts to carry it through.",
+          "ar": "تشجيع المبادرة وتزويد الفرق بالمهارات والعلاقات اللازمة لاستكمالها."
+        },
+        "goals": [
+          {
+            "en": "Spread a culture of innovation among students",
+            "ar": "نشر ثقافة الابتكار بين الطلاب"
+          },
+          {
+            "en": "Support teams from idea to first version",
+            "ar": "دعم الفرق من الفكرة إلى النموذج الأولي"
+          },
+          {
+            "en": "Bring mentors from industry closer to students",
+            "ar": "تقريب الموجهين من قطاع الصناعة إلى الطلاب"
+          }
+        ],
+        "services": [
+          {
+            "en": "Hackathons and competitions",
+            "ar": "هاكاثونات ومسابقات"
+          },
+          {
+            "en": "Mentoring sessions",
+            "ar": "جلسات توجيه"
+          },
+          {
+            "en": "Workshops on business models and product design",
+            "ar": "ورش عن نماذج الأعمال وتصميم المنتجات"
+          },
+          {
+            "en": "Guidance on protecting intellectual property",
+            "ar": "إرشادات عن حماية الملكية الفكرية"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          },
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Graduates",
+            "ar": "الخريجون"
+          }
+        ],
+        "headId": "stf-06",
+        "memberIds": [
+          "stf-04",
+          "stf-08"
+        ],
+        "tools": [
+          "/portal/research/projects"
+        ],
+        "image": "/illustrations/activities/activity-hackathon.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/student-activities",
+        "linkLabel": {
+          "en": "Student activities",
+          "ar": "الأنشطة الطلابية"
+        },
+        "media": [
+          {
+            "id": "unit-innovation-m1",
+            "type": "image",
+            "url": "/illustrations/activities/activity-hackathon.jpg",
+            "caption": {
+              "en": "Innovation & Entrepreneurship Unit — illustration 1",
+              "ar": "وحدة الابتكار وريادة الأعمال — رسم توضيحي 1"
+            },
+            "alt": {
+              "en": "Innovation & Entrepreneurship Unit — illustration 1",
+              "ar": "وحدة الابتكار وريادة الأعمال — رسم توضيحي 1"
+            }
+          },
+          {
+            "id": "unit-innovation-m2",
+            "type": "image",
+            "url": "/illustrations/activities/activity-competition.jpg",
+            "caption": {
+              "en": "Innovation & Entrepreneurship Unit — illustration 2",
+              "ar": "وحدة الابتكار وريادة الأعمال — رسم توضيحي 2"
+            },
+            "alt": {
+              "en": "Innovation & Entrepreneurship Unit — illustration 2",
+              "ar": "وحدة الابتكار وريادة الأعمال — رسم توضيحي 2"
+            }
+          }
+        ],
+        "order": 8,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-training",
+        "slug": "computing-training-and-consultancy-centre",
+        "kind": "centre",
+        "group": "community",
+        "name": {
+          "en": "Computing Training & Consultancy Centre",
+          "ar": "مركز التدريب والاستشارات الحاسوبية"
+        },
+        "summary": {
+          "en": "Offers short courses and technical advice to organisations and the local community.",
+          "ar": "يقدم دورات قصيرة ومشورة تقنية للمؤسسات والمجتمع المحلي."
+        },
+        "overview": {
+          "en": "The centre opens the faculty's expertise to people outside it. It runs short practical courses, helps organisations study their technical needs, and brings together the right specialists from the departments for each request.",
+          "ar": "يتيح المركز خبرات الكلية لمن هم خارجها، فيقدم دورات عملية قصيرة، ويساعد المؤسسات على دراسة احتياجاتها التقنية، ويجمع لكل طلب المتخصصين المناسبين من الأقسام."
+        },
+        "vision": {
+          "en": "A trusted source of computing advice for the region.",
+          "ar": "مصدر موثوق للمشورة الحاسوبية في المنطقة."
+        },
+        "mission": {
+          "en": "Put academic knowledge at the service of organisations and individuals.",
+          "ar": "توظيف المعرفة الأكاديمية في خدمة المؤسسات والأفراد."
+        },
+        "goals": [
+          {
+            "en": "Offer training that follows the needs of the labour market",
+            "ar": "تقديم تدريب يواكب احتياجات سوق العمل"
+          },
+          {
+            "en": "Support small organisations in going digital",
+            "ar": "دعم المؤسسات الصغيرة في التحول الرقمي"
+          },
+          {
+            "en": "Involve students in supervised practical work",
+            "ar": "إشراك الطلاب في أعمال تطبيقية تحت إشراف"
+          }
+        ],
+        "services": [
+          {
+            "en": "Short courses and workshops",
+            "ar": "دورات قصيرة وورش عمل"
+          },
+          {
+            "en": "Studies of technical requirements",
+            "ar": "دراسة المتطلبات التقنية"
+          },
+          {
+            "en": "Reviews of systems and data practices",
+            "ar": "مراجعة الأنظمة وأساليب إدارة البيانات"
+          },
+          {
+            "en": "Tailored training for organisations",
+            "ar": "تدريب مصمم حسب احتياج المؤسسات"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Employers and partners",
+            "ar": "جهات التوظيف والشركاء"
+          },
+          {
+            "en": "Graduates",
+            "ar": "الخريجون"
+          },
+          {
+            "en": "Local community",
+            "ar": "المجتمع المحلي"
+          }
+        ],
+        "headId": "stf-01",
+        "memberIds": [
+          "stf-09",
+          "stf-14"
+        ],
+        "tools": [],
+        "image": "/illustrations/partnerships/partnerships-hero.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/partnerships",
+        "linkLabel": {
+          "en": "Partnerships",
+          "ar": "الشراكات"
+        },
+        "media": [],
+        "order": 9,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-it",
+        "slug": "information-technology-unit",
+        "kind": "unit",
+        "group": "operations",
+        "name": {
+          "en": "Information Technology & Digital Services Unit",
+          "ar": "وحدة تكنولوجيا المعلومات والخدمات الرقمية"
+        },
+        "summary": {
+          "en": "Runs the faculty's networks, accounts and digital services, and answers support requests.",
+          "ar": "تدير شبكات الكلية وحساباتها وخدماتها الرقمية، وتستجيب لطلبات الدعم."
+        },
+        "overview": {
+          "en": "The unit keeps the faculty's digital services available and secure. It looks after networks and classroom equipment, supports the laboratories, helps users with their accounts and advises on the safe use of data.",
+          "ar": "تحافظ الوحدة على إتاحة الخدمات الرقمية بالكلية وأمانها، فتتولى الشبكات وتجهيزات القاعات، وتدعم المعامل، وتساعد المستخدمين في حساباتهم، وتقدم المشورة في الاستخدام الآمن للبيانات."
+        },
+        "vision": {
+          "en": "Digital services that simply work.",
+          "ar": "خدمات رقمية تعمل دون عناء."
+        },
+        "mission": {
+          "en": "Provide reliable technology and friendly support for teaching, research and administration.",
+          "ar": "توفير تقنية موثوقة ودعم ودود للتدريس والبحث والإدارة."
+        },
+        "goals": [
+          {
+            "en": "High availability of networks and services",
+            "ar": "إتاحة عالية للشبكات والخدمات"
+          },
+          {
+            "en": "Quick response to support requests",
+            "ar": "استجابة سريعة لطلبات الدعم"
+          },
+          {
+            "en": "Awareness of information security",
+            "ar": "التوعية بأمن المعلومات"
+          }
+        ],
+        "services": [
+          {
+            "en": "Accounts and access support",
+            "ar": "دعم الحسابات والوصول إلى الخدمات"
+          },
+          {
+            "en": "Maintenance of networks and classroom equipment",
+            "ar": "صيانة الشبكات وتجهيزات القاعات"
+          },
+          {
+            "en": "Technical support for laboratories",
+            "ar": "الدعم الفني للمعامل"
+          },
+          {
+            "en": "Security advice and awareness sessions",
+            "ar": "إرشادات أمنية وجلسات توعية"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          },
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Administrative staff",
+            "ar": "العاملون بالكلية"
+          }
+        ],
+        "headId": "stf-11",
+        "memberIds": [
+          "stf-12",
+          "stf-04"
+        ],
+        "tools": [
+          "/portal/labs/directory",
+          "/portal/forms/submit",
+          "/portal/forms/requests"
+        ],
+        "image": "/illustrations/labs/lab-networks.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": "/academic/laboratories",
+        "linkLabel": {
+          "en": "Laboratories",
+          "ar": "المعامل"
+        },
+        "media": [],
+        "order": 10,
+        "status": "published",
+        "illustrative": true
+      },
+      {
+        "archived": false,
+        "id": "unit-safety",
+        "slug": "safety-and-crisis-management-unit",
+        "kind": "unit",
+        "group": "operations",
+        "name": {
+          "en": "Safety & Crisis Management Unit",
+          "ar": "وحدة السلامة وإدارة الأزمات"
+        },
+        "summary": {
+          "en": "Prepares the faculty to prevent accidents and to act calmly in an emergency.",
+          "ar": "تهيئ الكلية للوقاية من الحوادث والتصرف بهدوء في حالات الطوارئ."
+        },
+        "overview": {
+          "en": "The unit studies possible risks in buildings and laboratories, prepares response plans and trains people to use them. After every drill or incident it records what was learned and updates the plans.",
+          "ar": "تدرس الوحدة المخاطر المحتملة في المباني والمعامل، وتعد خطط الاستجابة لها، وتدرب العاملين والطلاب على تنفيذها. وبعد كل تدريب أو حادث تسجل الدروس المستفادة وتحدّث الخطط."
+        },
+        "vision": {
+          "en": "A safe place to study and work.",
+          "ar": "بيئة آمنة للدراسة والعمل."
+        },
+        "mission": {
+          "en": "Reduce risks and make sure everyone knows what to do in an emergency.",
+          "ar": "الحد من المخاطر والتأكد من معرفة الجميع بكيفية التصرف في الطوارئ."
+        },
+        "goals": [
+          {
+            "en": "Assess risks in buildings and laboratories regularly",
+            "ar": "تقييم المخاطر في المباني والمعامل دورياً"
+          },
+          {
+            "en": "Keep emergency plans up to date",
+            "ar": "تحديث خطط الطوارئ باستمرار"
+          },
+          {
+            "en": "Train students and staff",
+            "ar": "تدريب الطلاب والعاملين"
+          }
+        ],
+        "services": [
+          {
+            "en": "Safety rules for laboratories",
+            "ar": "قواعد السلامة في المعامل"
+          },
+          {
+            "en": "Evacuation plans and drills",
+            "ar": "خطط الإخلاء والتدريب عليها"
+          },
+          {
+            "en": "First-aid and fire-safety awareness",
+            "ar": "التوعية بالإسعافات الأولية والسلامة من الحريق"
+          }
+        ],
+        "audience": [
+          {
+            "en": "Students",
+            "ar": "الطلاب"
+          },
+          {
+            "en": "Faculty members",
+            "ar": "أعضاء هيئة التدريس"
+          },
+          {
+            "en": "Administrative staff",
+            "ar": "العاملون بالكلية"
+          }
+        ],
+        "headId": "stf-14",
+        "memberIds": [
+          "stf-12",
+          "stf-16"
+        ],
+        "tools": [
+          "/portal/forms/submit"
+        ],
+        "image": "/illustrations/labs/lab-systems.jpg",
+        "location": null,
+        "hours": null,
+        "email": null,
+        "phone": null,
+        "website": null,
+        "link": null,
+        "linkLabel": null,
+        "media": [],
+        "order": 11,
+        "status": "published",
+        "illustrative": true
+      }
+    ],
     "blog_categories": [
       {
         "archived": false,
@@ -14644,6 +15741,89 @@
       },
       {
         "archived": false,
+        "id": "nav-units",
+        "menu": "header",
+        "label": {
+          "en": "Units & Centres",
+          "ar": "الوحدات والمراكز"
+        },
+        "href": "/units-and-centres",
+        "external": false,
+        "visible": true,
+        "order": 7
+      },
+      {
+        "archived": false,
+        "id": "nav-un-quality",
+        "menu": "header",
+        "parentId": "nav-units",
+        "label": {
+          "en": "Quality & planning",
+          "ar": "الجودة والتخطيط"
+        },
+        "href": "/units-and-centres?group=quality",
+        "external": false,
+        "visible": true,
+        "order": 1
+      },
+      {
+        "archived": false,
+        "id": "nav-un-students",
+        "menu": "header",
+        "parentId": "nav-units",
+        "label": {
+          "en": "Students & graduates",
+          "ar": "الطلاب والخريجون"
+        },
+        "href": "/units-and-centres?group=students",
+        "external": false,
+        "visible": true,
+        "order": 2
+      },
+      {
+        "archived": false,
+        "id": "nav-un-community",
+        "menu": "header",
+        "parentId": "nav-units",
+        "label": {
+          "en": "Innovation & community",
+          "ar": "الابتكار وخدمة المجتمع"
+        },
+        "href": "/units-and-centres?group=community",
+        "external": false,
+        "visible": true,
+        "order": 3
+      },
+      {
+        "archived": false,
+        "id": "nav-un-operations",
+        "menu": "header",
+        "parentId": "nav-units",
+        "label": {
+          "en": "Technology & safety",
+          "ar": "التقنية والسلامة"
+        },
+        "href": "/units-and-centres?group=operations",
+        "external": false,
+        "visible": true,
+        "order": 4
+      },
+      {
+        "archived": false,
+        "id": "nav-quality",
+        "menu": "header",
+        "parentId": "nav-units",
+        "label": {
+          "en": "Quality Assurance",
+          "ar": "ضمان الجودة"
+        },
+        "href": "/quality-assurance",
+        "external": false,
+        "visible": true,
+        "order": 5
+      },
+      {
+        "archived": false,
         "id": "nav-partnerships",
         "menu": "header",
         "label": {
@@ -14653,7 +15833,7 @@
         "href": "/partnerships",
         "external": false,
         "visible": true,
-        "order": 7
+        "order": 8
       },
       {
         "archived": false,
@@ -14666,7 +15846,7 @@
         "href": "/news",
         "external": false,
         "visible": true,
-        "order": 8
+        "order": 9
       },
       {
         "archived": false,
@@ -14705,19 +15885,6 @@
           "ar": "الأنشطة الطلابية"
         },
         "href": "/student-activities",
-        "external": false,
-        "visible": true,
-        "order": 9
-      },
-      {
-        "archived": false,
-        "id": "nav-quality",
-        "menu": "header",
-        "label": {
-          "en": "Quality Assurance",
-          "ar": "ضمان الجودة"
-        },
-        "href": "/quality-assurance",
         "external": false,
         "visible": true,
         "order": 10
@@ -14776,6 +15943,19 @@
       },
       {
         "archived": false,
+        "id": "ql-quality",
+        "menu": "quick_links",
+        "label": {
+          "en": "Quality assurance",
+          "ar": "ضمان الجودة"
+        },
+        "href": "/quality-assurance",
+        "external": false,
+        "visible": true,
+        "order": 4
+      },
+      {
+        "archived": false,
         "id": "ql-login",
         "menu": "quick_links",
         "label": {
@@ -14785,7 +15965,7 @@
         "href": "/login",
         "external": false,
         "visible": true,
-        "order": 4
+        "order": 5
       },
       {
         "archived": false,
@@ -14798,7 +15978,7 @@
         "href": "/contact",
         "external": false,
         "visible": true,
-        "order": 5
+        "order": 6
       }
     ],
     "research_highlights": [],
@@ -15311,7 +16491,8 @@
         "track": null,
         "order": 5,
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-quality"
       },
       {
         "archived": false,
@@ -15338,7 +16519,8 @@
         "track": null,
         "order": 6,
         "status": "published",
-        "illustrative": true
+        "illustrative": true,
+        "unitId": "unit-quality"
       },
       {
         "archived": false,
