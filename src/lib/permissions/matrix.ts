@@ -43,6 +43,7 @@ export const MODULES: ModuleDef[] = [
   { key: "social_links", en: "Social links", ar: "روابط التواصل", category: "cms" },
   { key: "academic_documents", en: "Academic documents (regulations, study plans, quality)", ar: "الوثائق الأكاديمية (اللوائح والخطط ووثائق الجودة)", category: "cms" },
   { key: "student_activities", en: "Student activities (website)", ar: "الأنشطة الطلابية (الموقع)", category: "cms" },
+  { key: "units", en: "Units & centres", ar: "الوحدات والمراكز", category: "cms" },
   { key: "dean_message", en: "Dean's message", ar: "كلمة العميد", category: "cms" },
   { key: "site_settings", en: "Site settings", ar: "إعدادات الموقع", category: "cms" },
   { key: "navigation", en: "Navigation menus", ar: "قوائم التنقل", category: "cms" },
@@ -147,7 +148,7 @@ export const CMS_MODULES = [
   "pages", "hero_slides", "news", "events", "announcements", "research_highlights", "gallery",
   "videos", "testimonials", "student_life", "org_charts", "partnerships", "partnership_categories",
   "blog_categories", "about_sections", "about_videos", "social_links", "dean_message",
-  "academic_documents", "student_activities",
+  "academic_documents", "student_activities", "units",
 ];
 const QUALITY_MODULES = [
   "standards", "criteria", "evidence", "strategic_goals", "kpis", "committees", "improvement",

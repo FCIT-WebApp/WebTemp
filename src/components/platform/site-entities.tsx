@@ -6,10 +6,13 @@
 
 import { pagePath } from "@/lib/page-routes";
 import {
-  Building2, CalendarDays, FileText, FlaskConical, GraduationCap, Handshake, Inbox, LayoutTemplate, Link2, Microscope,
+  Building2, CalendarDays, FileText, FlaskConical, GraduationCap, Handshake, Inbox, LayoutTemplate, Link2, Microscope, Network,
   Newspaper, PartyPopper, ScrollText, Share2, Users,
 } from "lucide-react";
 import { L, loc, type LText } from "@/lib/i18n";
+import { NAV_MENUS } from "@/lib/nav";
+import { portalPath } from "@/lib/portal-access";
+import { UNIT_GROUPS, UNIT_KINDS, UNITS_PATH, unitPath } from "@/lib/units";
 import { StatusBadgeCell, type EntityDef, type FieldDef } from "./crud-manager";
 import { formatBytes } from "./field-editors";
 
@@ -20,6 +23,7 @@ const illustrativeCol = { key: "illustrative", label: L("Content", "المحتو
     : x.verification === "verified" ? <span className="text-[11px] font-bold text-success">{t(L("Verified", "مُتحقق"))}</span>
     : <span className="text-[11px] text-muted-foreground">—</span> };
 const deptField: FieldDef = { key: "departmentId", label: L("Department", "القسم"), type: "select", optionsFrom: "departments" };
+const unitField: FieldDef = { key: "unitId", label: L("Unit or centre (also shown on its page)", "الوحدة أو المركز (يظهر أيضاً في صفحته)"), type: "select", optionsFrom: "units" };
 const illustrativeField: FieldDef = { key: "illustrative", label: L("Illustrative example (not official content)", "مثال توضيحي (ليس محتوى رسمياً)"), type: "boolean" };
 const orderField: FieldDef = { key: "order", label: L("Display order", "ترتيب العرض"), type: "number" };
 const mediaField: FieldDef = { key: "media", label: L("Images & videos (gallery)", "الصور والفيديوهات (المعرض)"), type: "media", wide: true };
@@ -172,12 +176,53 @@ export const sitePartnershipCategoriesEntity: EntityDef = {
   fields: [{ key: "name", label: L("Name", "الاسم"), type: "lang", required: true }, orderField],
 };
 
+/** Online tools a unit may point to: the "My workspace" entries, addressed by their URL. */
+const TOOL_OPTIONS = NAV_MENUS.filter((m) => m.id !== "college").flatMap((m) => (m.children ?? []).map((c) => ({ value: portalPath(c.target.portal, c.target.page ?? ""), label: c.label })));
+
+export const siteUnitsEntity: EntityDef = {
+  key: "units", title: L("Units & centres", "الوحدات والمراكز"), singular: L("unit or centre", "وحدة أو مركز"), icon: Network,
+  searchKeys: ["name", "summary", "slug"], workflow: { previewPath: (x) => unitPath(x.slug) },
+  filters: [{ key: "group", label: L("Group", "المجموعة"), options: UNIT_GROUPS.map((g) => ({ value: g.id, label: g.label })) }],
+  columns: [
+    { key: "name", label: L("Unit or centre", "الوحدة أو المركز"), render: (x, t) => strong(x.name, t) },
+    { key: "group", label: L("Group", "المجموعة"), render: (x, t) => { const g = UNIT_GROUPS.find((y) => y.id === x.group); return <span className="text-[12.5px]">{g ? t(g.label) : "—"}</span>; } },
+    illustrativeCol, statusCol,
+  ],
+  fields: [
+    { key: "name", label: L("Official name", "الاسم الرسمي"), type: "lang", required: true },
+    { key: "slug", label: L("Page address (slug)", "عنوان الصفحة"), type: "slug" },
+    { key: "group", label: L("Group", "المجموعة"), type: "select", required: true, options: UNIT_GROUPS.map((g) => ({ value: g.id, label: g.label })) },
+    { key: "kind", label: L("Type", "النوع"), type: "select", required: true, options: Object.entries(UNIT_KINDS).map(([value, label]) => ({ value, label })) },
+    { key: "summary", label: L("Short summary (shown in the directory)", "ملخص قصير (يظهر في الدليل)"), type: "lang", required: true, wide: true },
+    { key: "overview", label: L("About the unit", "نبذة عن الوحدة"), type: "langtext", wide: true },
+    { key: "vision", label: L("Vision", "الرؤية"), type: "langtext" },
+    { key: "mission", label: L("Mission", "الرسالة"), type: "langtext" },
+    { key: "goals", label: L("Goals", "الأهداف"), type: "langlist", wide: true },
+    { key: "services", label: L("Services and tasks", "الخدمات والمهام"), type: "langlist", wide: true },
+    { key: "audience", label: L("Who it serves", "الفئات المستفيدة"), type: "langlist", wide: true },
+    { key: "headId", label: L("Head (faculty profile)", "المدير (ملف عضو هيئة التدريس)"), type: "select", optionsFrom: "staff_members" },
+    { key: "memberIds", label: L("Team (faculty profiles)", "فريق العمل (ملفات الأعضاء)"), type: "multiselect", optionsFrom: "staff_members", wide: true },
+    { key: "location", label: L("Place", "المكان"), type: "lang" },
+    { key: "hours", label: L("Working hours", "مواعيد العمل"), type: "lang" },
+    { key: "email", label: L("E-mail", "البريد الإلكتروني"), type: "text" },
+    { key: "phone", label: L("Phone", "الهاتف"), type: "text" },
+    { key: "website", label: L("Own website (https://…)", "موقع إلكتروني خاص (https://…)"), type: "text" },
+    { key: "link", label: L("Related page on this site (e.g. /quality-assurance)", "صفحة مرتبطة في الموقع (مثال: /quality-assurance)"), type: "text" },
+    { key: "linkLabel", label: L("Name of the related page", "اسم الصفحة المرتبطة"), type: "lang" },
+    { key: "tools", label: L("Online services (each person sees only those their role may open)", "الخدمات الإلكترونية (يرى كل مستخدم ما يسمح به دوره فقط)"), type: "multiselect", options: TOOL_OPTIONS, wide: true },
+    { key: "image", label: L("Header image", "صورة الترويسة"), type: "image" },
+    mediaField, illustrativeField, orderField,
+  ],
+  defaults: { kind: "unit", illustrative: false },
+};
+
 export const siteDocumentsEntity: EntityDef = {
   key: "academic_documents", title: L("Academic documents", "الوثائق الأكاديمية"), singular: L("document", "وثيقة"), icon: FileText,
-  searchKeys: ["title", "academicYear", "version"], workflow: { previewPath: (x) => (x.category === "study_plan" ? "/academic/study-plans" : x.category === "regulations" ? "/academic/regulations" : "/quality-assurance") },
+  searchKeys: ["title", "academicYear", "version"], workflow: { previewPath: (x) => (x.category === "study_plan" ? "/academic/study-plans" : x.category === "regulations" ? "/academic/regulations" : x.category === "unit" ? UNITS_PATH : "/quality-assurance") },
   filters: [{ key: "category", label: L("Category", "الفئة"), options: [
     { value: "regulations", label: L("Regulations", "اللوائح") }, { value: "study_plan", label: L("Study plans", "الخطط الدراسية") },
-    { value: "quality", label: L("Quality", "الجودة") }, { value: "programme", label: L("Programme", "البرنامج") }] }],
+    { value: "quality", label: L("Quality", "الجودة") }, { value: "programme", label: L("Programme", "البرنامج") },
+    { value: "unit", label: L("Units & centres", "الوحدات والمراكز") }] }],
   columns: [
     { key: "title", label: L("Document", "الوثيقة"), render: (x, t) => strong(x.title, t) },
     { key: "academicYear", label: L("Year · version", "السنة · الإصدار"), render: (x) => <span className="text-[12.5px]">{x.academicYear ?? "—"} · v{x.version ?? "—"}</span> },
@@ -188,11 +233,12 @@ export const siteDocumentsEntity: EntityDef = {
     { key: "title", label: L("Title", "العنوان"), type: "lang", required: true },
     { key: "category", label: L("Category", "الفئة"), type: "select", required: true, options: [
       { value: "regulations", label: L("Academic regulations", "اللوائح الأكاديمية") }, { value: "study_plan", label: L("Study plan", "خطة دراسية") },
-      { value: "quality", label: L("Quality document", "وثيقة جودة") }, { value: "programme", label: L("Programme document", "وثيقة برنامج") }] },
+      { value: "quality", label: L("Quality document", "وثيقة جودة") }, { value: "programme", label: L("Programme document", "وثيقة برنامج") },
+      { value: "unit", label: L("Unit or centre document", "وثيقة وحدة أو مركز") }] },
     { key: "description", label: L("Description", "الوصف"), type: "lang", wide: true },
     { key: "academicYear", label: L("Academic year (e.g. 2026/2027)", "العام الأكاديمي (مثال 2026/2027)"), type: "text" },
     { key: "version", label: L("Version (e.g. 1.0)", "الإصدار (مثال 1.0)"), type: "text" },
-    deptField,
+    deptField, unitField,
     { key: "file", label: L("PDF file", "ملف PDF"), type: "document", wide: true },
     illustrativeField, orderField,
   ],
@@ -230,7 +276,7 @@ export const siteNewsEntity: EntityDef = {
     { key: "date", label: L("Date", "التاريخ"), type: "date", required: true },
     { key: "categoryId", label: L("Category", "الفئة"), type: "select", optionsFrom: "blog_categories" },
     { key: "tags", label: L("Tags", "الوسوم"), type: "tags" },
-    deptField,
+    deptField, unitField,
     { key: "eventId", label: L("Related event", "الفعالية المرتبطة"), type: "select", optionsFrom: "events", optionLabelKey: "title" },
     { key: "image", label: L("Cover image", "صورة الغلاف"), type: "image" },
     mediaField,
@@ -250,7 +296,7 @@ export const siteEventsEntity: EntityDef = {
     { key: "startsAt", label: L("Starts", "يبدأ"), type: "datetime", required: true },
     { key: "endsAt", label: L("Ends", "ينتهي"), type: "datetime" },
     { key: "location", label: L("Location", "المكان"), type: "lang" },
-    deptField,
+    deptField, unitField,
     { key: "registrationUrl", label: L("Registration link (https://…)", "رابط التسجيل"), type: "text" },
     { key: "image", label: L("Cover image", "صورة الغلاف"), type: "image" },
     mediaField, illustrativeField,

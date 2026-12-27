@@ -19,6 +19,7 @@ const CONTENT_KEYS: [string, string, string][] = [
   ["news", "News item", "خبر"], ["events", "Event", "فعالية"], ["pages", "Page", "صفحة"],
   ["academic_documents", "Document", "وثيقة"], ["partnerships", "Partnership", "شراكة"],
   ["student_activities", "Student activity", "نشاط طلابي"], ["research_projects", "Research project", "مشروع بحثي"],
+  ["units", "Unit or centre", "وحدة أو مركز"],
 ];
 
 async function demoNotifications(): Promise<NotificationItem[]> {

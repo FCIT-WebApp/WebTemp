@@ -5,7 +5,7 @@ const PAGES = [
   "/", "/faculty-identity", "/dean-message", "/leadership", "/academic", "/academic/programmes", "/academic/programmes/bsc-computers-information-technology",
   "/academic/departments", "/academic/departments/computer-science", "/academic/departments/artificial-intelligence", "/academic/departments/information-systems",
   "/academic/departments/digital-information", "/academic/faculty", "/academic/faculty/lamiaa-elrefaei", "/academic/laboratories", "/academic/study-plans",
-  "/academic/regulations", "/research", "/partnerships", "/news", "/events", "/student-activities", "/quality-assurance", "/contact", "/login",
+  "/academic/regulations", "/research", "/units-and-centres", "/units-and-centres/quality-assurance-unit", "/partnerships", "/news", "/events", "/student-activities", "/quality-assurance", "/contact", "/login",
 ];
 
 test("every public page renders in the same shell (social bar above the navigation, login button)", async ({ page }) => {
@@ -27,10 +27,17 @@ test("every public page renders in the same shell (social bar above the navigati
   expect(errors).toEqual([]);
 });
 
-test("main navigation: 11 items, Academic mega-menu, News & Events; no postgraduate study anywhere", async ({ page }) => {
+test("main navigation: 11 items, Academic mega-menu, Units & Centres, News & Events; no postgraduate study anywhere", async ({ page }) => {
   await page.goto("/");
   const labels = (await mainNavLabels(page)).map((x) => x.trim());
-  expect(labels).toEqual(["Home", "Faculty Identity", "Dean's Message", "Faculty Council & Leadership", "Academic", "Research", "Partnerships", "News & Events", "Student Activities", "Quality Assurance", "Contact"]);
+  expect(labels).toEqual(["Home", "Faculty Identity", "Dean's Message", "Faculty Council & Leadership", "Academic", "Research", "Units & Centres", "Partnerships", "News & Events", "Student Activities", "Contact"]);
+  const bar = await page.locator("[data-main-nav] [role=navigation]").evaluate((n) => ({ width: n.clientWidth, used: [...n.children].reduce((a, e) => a + e.getBoundingClientRect().width, 0) }));
+  expect(bar.used, "the items fit in the navigation bar").toBeLessThanOrEqual(bar.width + 1);
+  for (const width of [1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `no sideways scrolling at ${width}px`).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 1366, height: 900 });
   await page.getByRole("button", { name: "Academic — menu" }).click();
   const menu = page.locator("#menu-nav-academic, [id^=menu-]").filter({ hasText: "Programmes" }).first();
   for (const item of ["Programmes", "Departments", "Faculty Members", "Laboratories", "Study Plans", "Academic Regulations"]) await expect(menu.getByRole("link", { name: new RegExp(item) })).toBeVisible();
@@ -45,7 +52,8 @@ test("main navigation: 11 items, Academic mega-menu, News & Events; no postgradu
 
 test("old addresses redirect permanently to the new structure", async ({ request }) => {
   for (const [from, to] of [["/about", "/faculty-identity"], ["/about/dean", "/dean-message"], ["/programs", "/academic/programmes"], ["/departments/computer-science", "/academic/departments/computer-science"],
-    ["/faculty", "/academic/faculty"], ["/laboratories", "/academic/laboratories"], ["/study/postgraduate", "/academic/programmes"], ["/study/undergraduate", "/academic/programmes"]]) {
+    ["/faculty", "/academic/faculty"], ["/laboratories", "/academic/laboratories"], ["/study/postgraduate", "/academic/programmes"], ["/study/undergraduate", "/academic/programmes"],
+    ["/units-and-centers", "/units-and-centres"], ["/units-and-centers/alumni-office", "/units-and-centres/alumni-office"], ["/units", "/units-and-centres"]]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(308);
     expect(res.headers().location, from).toContain(to);
@@ -58,6 +66,27 @@ test("Arabic: right-to-left layout with translated navigation", async ({ page, c
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("[data-main-nav]")).toContainText("الشؤون الأكاديمية");
   await expect(page.locator("h1")).toHaveText("الأقسام العلمية");
+});
+
+test("units and centres: grouped directory, filter from the menu, unit page with related content", async ({ page }) => {
+  await page.goto("/units-and-centres");
+  await expect(page.locator("[data-unit-group]")).toHaveCount(4);
+  expect(await page.locator("[data-units] article").count()).toBeGreaterThanOrEqual(11);
+  await expect(page.locator("main")).toContainText("has not published its official list");
+  await page.getByRole("button", { name: "Units & Centres — menu" }).click();
+  await page.locator("#menu-nav-units").getByRole("link", { name: /Students & graduates/ }).click();
+  await expect(page).toHaveURL(/\/units-and-centres\?group=students$/);
+  await expect(page.locator("#menu-nav-units")).toBeHidden();
+  await expect(page.locator("[data-unit-group]")).toHaveCount(1);
+  await page.goto("/units-and-centres?group=unknown");
+  await expect(page.locator("[data-unit-group]")).toHaveCount(4);
+  await page.goto("/units-and-centres/quality-assurance-unit");
+  await expect(page.locator("main")).toContainText("Illustrative example");
+  for (const s of ["about", "vision", "services", "goals", "team", "documents"]) await expect(page.locator(`[data-section=${s}]`)).toBeVisible();
+  await expect(page.locator("[data-unit-contact]")).toContainText("have not been published yet");
+  await expect(page.locator("[data-unit-signin]")).toBeVisible();
+  await expect(page.locator("#activity")).toContainText("Workshop on preparing quality evidence");
+  expect((await page.goto("/units-and-centres/no-such-unit"))?.status()).toBe(404);
 });
 
 test("faculty directory search and filters; profile pages", async ({ page }) => {

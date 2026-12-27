@@ -67,6 +67,10 @@ const nextConfig: NextConfig = {
       { source: "/study/postgraduate", destination: "/academic/programmes", permanent: true },
       { source: "/study", destination: "/academic", permanent: true },
       { source: "/regulations", destination: "/academic/regulations", permanent: true },
+      // American spelling and short form of the Units & Centres directory.
+      { source: "/units-and-centers", destination: "/units-and-centres", permanent: true },
+      { source: "/units-and-centers/:slug", destination: "/units-and-centres/:slug", permanent: true },
+      { source: "/units", destination: "/units-and-centres", permanent: true },
     ];
   },
 };

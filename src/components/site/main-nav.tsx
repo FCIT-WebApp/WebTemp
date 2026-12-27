@@ -1,8 +1,8 @@
 "use client";
 
 /* Main navigation of the unified website (V3.2): the same structure for every
- * visitor and role. Academic is a top-level item with a mega-menu; News &
- * Events has a dropdown; signed-in users get a "My workspace" menu listing
+ * visitor and role. Academic is a top-level item with a mega-menu; Units &
+ * Centres and News & Events have dropdowns; signed-in users get a "My workspace" menu listing
  * only the tools their active role may open (same rules as the server). */
 
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen, Building2, ChevronDown, ClipboardList, Download, FlaskConical, GraduationCap, LayoutGrid, Menu, Users, X,
-  CalendarDays, Newspaper,
+  CalendarDays, ClipboardCheck, Newspaper,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { loc, type Lang, type LText } from "@/lib/i18n-core";
@@ -18,18 +18,21 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import type { NavNode } from "./header-nav";
 import { workspaceGroups, type ClientViewerLite } from "./workspace-menu";
 import { LangSwitch } from "./lang-switch";
+import { UNIT_GROUPS, UNITS_PATH } from "@/lib/units";
+import { unitGroupIcon } from "./unit-icons";
 
-const ACADEMIC_META: Record<string, { icon: React.ElementType; desc: LText }> = {
+/** Icon and description of the drop-down entries, by address. */
+const NAV_META: Record<string, { icon: React.ElementType; desc: LText }> = {
   "/academic/programmes": { icon: GraduationCap, desc: { en: "Bachelor's programme, specialisations and careers", ar: "برنامج البكالوريوس وتخصصاته ومساراته المهنية" } },
   "/academic/departments": { icon: Building2, desc: { en: "The four academic departments", ar: "الأقسام العلمية الأربعة" } },
   "/academic/faculty": { icon: Users, desc: { en: "Directory and academic profiles", ar: "دليل أعضاء هيئة التدريس وملفاتهم" } },
   "/academic/laboratories": { icon: FlaskConical, desc: { en: "Teaching and research labs", ar: "معامل التدريس والبحث" } },
   "/academic/study-plans": { icon: ClipboardList, desc: { en: "Plans by specialisation and level", ar: "الخطط حسب التخصص والمستوى" } },
   "/academic/regulations": { icon: Download, desc: { en: "Download the academic regulations", ar: "تحميل اللائحة الأكاديمية" } },
-};
-const NEWS_META: Record<string, { icon: React.ElementType; desc: LText }> = {
   "/news": { icon: Newspaper, desc: { en: "Stories from the faculty", ar: "أخبار الكلية" } },
   "/events": { icon: CalendarDays, desc: { en: "Upcoming and past events", ar: "الفعاليات القادمة والسابقة" } },
+  ...Object.fromEntries(UNIT_GROUPS.map((g) => [`${UNITS_PATH}?group=${g.id}`, { icon: unitGroupIcon(g.id), desc: g.summary }])),
+  "/quality-assurance": { icon: ClipboardCheck, desc: { en: "How the faculty assures quality, and its documents", ar: "كيف تضمن الكلية الجودة، ووثائقها" } },
 };
 
 function active(pathname: string, node: NavNode) {
@@ -43,6 +46,7 @@ export function MainNav({ items, lang }: { items: NavNode[]; lang: Lang }) {
   const ref = useRef<HTMLDivElement>(null);
   const t = (v: LText) => loc(v, lang);
 
+  // Entries that differ only in their query (?group=…) keep the pathname: they also close the menu on click.
   useEffect(() => setOpen(null), [pathname]);
   useEffect(() => {
     const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(null); };
@@ -53,13 +57,14 @@ export function MainNav({ items, lang }: { items: NavNode[]; lang: Lang }) {
   }, []);
 
   const itemCls = (on: boolean) => cn(
-    "relative flex h-full items-center gap-1 whitespace-nowrap px-[7px] text-[13px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white xl:px-2.5 xl:text-[13.5px] 2xl:px-3",
+    "relative flex h-full items-center gap-1 whitespace-nowrap px-[7px] text-[13.5px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white",
     "after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:rounded-t after:bg-iu-orange after:transition-opacity",
     on ? "text-white after:opacity-100" : "after:opacity-0",
   );
 
   return (
-    <div ref={ref} className="hidden h-12 items-stretch justify-between lg:flex" role="navigation" aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
+    // The items need about 1150px: narrower screens use the drawer (MobileMainNav).
+    <div ref={ref} className="hidden h-12 items-stretch justify-between xl:flex" role="navigation" aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
       {items.map((item) => {
         const on = active(pathname, item);
         if (!item.children.length) {
@@ -67,7 +72,6 @@ export function MainNav({ items, lang }: { items: NavNode[]; lang: Lang }) {
         }
         const expanded = open === item.id;
         const mega = item.href === "/academic";
-        const meta = mega ? ACADEMIC_META : NEWS_META;
         return (
           <div key={item.id} className="relative flex" onMouseEnter={() => setOpen(item.id)} onMouseLeave={() => setOpen((o) => (o === item.id ? null : o))}>
             <Link href={item.href} aria-current={on ? "page" : undefined} className={cn(itemCls(on || expanded), "pe-1.5")}>{t(item.label)}</Link>
@@ -88,11 +92,11 @@ export function MainNav({ items, lang }: { items: NavNode[]; lang: Lang }) {
               )}
               <ul className={cn(mega ? "grid grid-cols-2 gap-1" : "space-y-1")}>
                 {item.children.map((c) => {
-                  const m = meta[c.href];
+                  const m = NAV_META[c.href];
                   const Icon = m?.icon ?? BookOpen;
                   return (
                     <li key={c.id}>
-                      <Link href={c.href} className="group flex items-start gap-3 rounded-md p-2.5 hover:bg-brand-soft">
+                      <Link href={c.href} onClick={() => setOpen(null)} className="group flex items-start gap-3 rounded-md p-2.5 hover:bg-brand-soft">
                         <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand group-hover:bg-brand group-hover:text-white" aria-hidden>
                           <Icon className="size-[18px]" />
                         </span>
@@ -125,7 +129,7 @@ export function MobileMainNav({ items, lang, viewer }: { items: NavNode[]; lang:
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button type="button" className="inline-flex size-10 items-center justify-center rounded-md border border-line text-brand-ink lg:hidden" aria-label={lang === "ar" ? "فتح القائمة" : "Open menu"}>
+        <button type="button" className="inline-flex size-10 items-center justify-center rounded-md border border-line text-brand-ink xl:hidden" aria-label={lang === "ar" ? "فتح القائمة" : "Open menu"}>
           <Menu className="size-5" aria-hidden />
         </button>
       </SheetTrigger>
@@ -147,7 +151,7 @@ export function MobileMainNav({ items, lang, viewer }: { items: NavNode[]; lang:
                     </div>
                     {expanded === item.id && (
                       <ul className="mb-1 ms-3 border-s-2 border-brand-muted ps-2">
-                        {item.children.map((c) => <li key={c.id}><Link href={c.href} className="block rounded-md px-3 py-2 text-[14px] text-ink hover:bg-brand-soft">{t(c.label)}</Link></li>)}
+                        {item.children.map((c) => <li key={c.id}><Link href={c.href} onClick={() => setOpen(false)} className="block rounded-md px-3 py-2 text-[14px] text-ink hover:bg-brand-soft">{t(c.label)}</Link></li>)}
                       </ul>
                     )}
                   </>

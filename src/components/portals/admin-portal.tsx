@@ -111,7 +111,7 @@ const MODULE_GROUPS: { id: string; label: LText }[] = [
 ];
 
 function groupOf(moduleKey: string): string {
-  const contentKeys = ["news", "blog_categories", "events", "announcements", "gallery", "videos", "partnerships", "partnership_categories", "testimonials", "student_life", "org_charts", "about_sections"];
+  const contentKeys = ["news", "blog_categories", "events", "announcements", "gallery", "videos", "partnerships", "partnership_categories", "testimonials", "student_life", "org_charts", "about_sections", "units"];
   const academicKeys = ["departments", "programs", "courses", "staff_members", "regulation_docs", "study_plans", "cohorts"];
   const qualityKeys = ["standards", "evidence", "strategic_goals", "committees", "improvement", "swot_items"];
   if (contentKeys.includes(moduleKey)) return "content";

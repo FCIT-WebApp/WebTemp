@@ -12,10 +12,10 @@ export type CompletenessRow = {
 export type CompletenessReport = { rows: CompletenessRow[]; generatedAt: string; checkedLinks: number };
 
 const KEYS = ["pages", "hero_slides", "news", "events", "announcements", "student_activities", "departments", "programs", "staff_members", "labs",
-  "academic_documents", "research_projects", "publications", "partnerships", "social_links"];
+  "academic_documents", "research_projects", "publications", "partnerships", "units", "social_links"];
 const IMAGE_REQUIRED = new Set(["hero_slides", "news", "events", "student_activities", "labs", "departments", "programs"]);
 const STATIC_ROUTES = ["/", "/faculty-identity", "/dean-message", "/leadership", "/academic", "/academic/programmes", "/academic/departments", "/academic/faculty",
-  "/academic/laboratories", "/academic/study-plans", "/academic/regulations", "/research", "/partnerships", "/news", "/events", "/student-activities", "/quality-assurance", "/contact", "/login"];
+  "/academic/laboratories", "/academic/study-plans", "/academic/regulations", "/research", "/units-and-centres", "/partnerships", "/news", "/events", "/student-activities", "/quality-assurance", "/contact", "/login"];
 
 const isLT = (v: unknown): v is { en?: string; ar?: string } => !!v && typeof v === "object" && !Array.isArray(v) && ("en" in (v as object) || "ar" in (v as object));
 const title = (x: Record<string, unknown>) => { const v = x.title ?? x.name ?? x.label ?? x.id; return isLT(v) ? String(v.en || v.ar || x.id) : String(v); };
@@ -36,7 +36,7 @@ export async function contentCompleteness(): Promise<CompletenessReport | { erro
   // Known internal targets.
   const known = new Set(STATIC_ROUTES);
   const slugRoutes: [string, string][] = [["news", "/news/"], ["events", "/events/"], ["departments", "/academic/departments/"], ["programs", "/academic/programmes/"],
-    ["staff_members", "/academic/faculty/"], ["labs", "/academic/laboratories/"], ["partnerships", "/partnerships/"]];
+    ["staff_members", "/academic/faculty/"], ["labs", "/academic/laboratories/"], ["partnerships", "/partnerships/"], ["units", "/units-and-centres/"]];
   for (const [k, prefix] of slugRoutes) for (const x of data[k] ?? []) if (x.slug && x.status === "published") known.add(prefix + String(x.slug));
   let checked = 0;
   const linkOk = (href: unknown) => {

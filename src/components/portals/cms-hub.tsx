@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   CalendarDays, FileText, Globe, Image as ImageIcon, LayoutTemplate, Link2, Megaphone, Microscope, Newspaper, Settings2,
-  Building2, GraduationCap, Users, ExternalLink,
+  Building2, GraduationCap, Network, Users, ExternalLink,
 } from "lucide-react";
 import { useLang, L, type LText } from "@/lib/i18n";
 import { useCollections } from "@/lib/collections";
@@ -14,7 +14,7 @@ import { announcementsEntity, programsEntity, blogCategoriesEntity } from "@/com
 import {
   siteDepartmentsEntity, siteStaffEntity, siteLabsEntity, siteResearchEntity, sitePublicationsEntity, sitePartnershipsEntity,
   sitePartnershipCategoriesEntity, siteDocumentsEntity, siteActivitiesEntity, siteNewsEntity, siteEventsEntity, siteSocialEntity,
-  sitePagesEntity, programsSiteEntity,
+  sitePagesEntity, siteUnitsEntity, programsSiteEntity,
 } from "@/components/platform/site-entities";
 import { isPubliclyVisible } from "@/lib/workflow";
 
@@ -184,6 +184,7 @@ const SECTIONS: { id: string; entity: EntityDef; icon: React.ElementType; group:
   { id: "faculty", entity: siteStaffEntity, icon: Users, group: L("Academic", "الأكاديمي") },
   { id: "labs", entity: siteLabsEntity, icon: Microscope, group: L("Academic", "الأكاديمي") },
   { id: "documents", entity: siteDocumentsEntity, icon: FileText, group: L("Academic", "الأكاديمي") },
+  { id: "units", entity: siteUnitsEntity, icon: Network, group: L("Units & centres", "الوحدات والمراكز") },
   { id: "research", entity: siteResearchEntity, icon: Microscope, group: L("Research & partners", "البحث والشراكات") },
   { id: "publications", entity: sitePublicationsEntity, icon: FileText, group: L("Research & partners", "البحث والشراكات") },
   { id: "partnerships", entity: sitePartnershipsEntity, icon: Globe, group: L("Research & partners", "البحث والشراكات") },
